@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
+import { useInView } from "motion/react";
+import { SlidePill } from "@/components/SlidePill";
 import { DrillPanel } from "@/components/learn/DrillPanel";
 import { Fig, Listen } from "@/components/learn/Figures";
 import { HideCtx, Rich } from "@/components/learn/Rich";
@@ -54,6 +56,7 @@ function Learn() {
       <div className="sticky top-[var(--header)] z-20 border-b border-line bg-white">
         <div className="mx-auto flex max-w-[1180px] items-center gap-2 px-4 py-2 sm:px-8">
           <nav ref={rail} aria-label="단원" className="no-scrollbar relative flex min-w-0 flex-1 gap-0.5 overflow-x-auto">
+            <SlidePill active={unit.id} className="rounded-full bg-tint" />
             {UNITS.map((u) => {
               const full = said(u) === keys(u).length;
               return (
@@ -61,10 +64,10 @@ function Learn() {
                   key={u.id}
                   href={`/learn?u=${u.id}`}
                   aria-current={u === unit ? "page" : undefined}
-                  className={`flex min-h-[44px] shrink-0 items-center gap-1 rounded-full px-3 text-[0.94rem] font-semibold ${u === unit ? "bg-tint text-main" : "text-ink-muted hover:text-ink"}`}
+                  className={`relative flex min-h-[44px] shrink-0 items-center gap-1 rounded-full px-3 text-[0.94rem] font-semibold transition-colors ${u === unit ? "text-main" : "text-ink-muted hover:text-ink"}`}
                 >
-                  {u.short}
-                  {full && <Icon name="check" size={15} aria-label="모두 말함" />}
+                  <span className="relative">{u.short}</span>
+                  {full && <Icon name="check" size={15} className="relative" aria-label="모두 말함" />}
                 </Link>
               );
             })}
@@ -159,8 +162,10 @@ function Neighbor({ u, label, next = false }: { u: Unit; label: string; next?: b
 }
 
 function Section({ p, easy }: { p: Paragraph; easy: boolean }) {
+  const ref = useRef<HTMLElement>(null);
+  const seen = useInView(ref, { once: true, amount: 0.15 });
   return (
-    <section id={p.id} aria-labelledby={`${p.id}-h`} className="grid gap-x-10 gap-y-6 border-t border-line py-9 lg:grid-cols-[minmax(0,1fr)_340px]">
+    <section ref={ref} id={p.id} aria-labelledby={`${p.id}-h`} className={`sweep ${seen ? "seen" : ""} grid gap-x-10 gap-y-6 border-t border-line py-9 lg:grid-cols-[minmax(0,1fr)_340px]`}>
       <div className="min-w-0">
         <h2 id={`${p.id}-h`} className="text-[1.55rem] sm:text-[1.7rem]">
           {p.title}

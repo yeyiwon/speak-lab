@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useState, type ReactNode } from "react";
+import { MotionConfig } from "motion/react";
+import { SlidePill } from "./SlidePill";
 import { useData } from "@/lib/data/store";
 import { Icon, type IconName } from "./Icon";
 import { Onboarding } from "./Onboarding";
@@ -18,7 +20,7 @@ const NAV: { href: string; label: string; icon: IconName }[] = [
 const LECTURES = { href: "/library", label: "강의", icon: "library" };
 
 /** Speech-bubble mascot. */
-function Mascot({ size = 40 }: { size?: number }) {
+export function Mascot({ size = 40 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden>
       <path d="M20 4c9.4 0 16 5.8 16 13.6S29.4 31.200 20 31.200c-1.500 0-3-.1-4.300-.4L8.500 36c-.9.6-2-.1-1.800-1.200l1-6.300C5.300 26 4 22.200 4 17.600 4 9.800 10.600 4 20 4z" fill="var(--main)" />
@@ -40,6 +42,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
   return (
+    <MotionConfig reducedMotion="user">
     <FocusCtx.Provider value={setFocus}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn">
         본문으로 건너뛰기
@@ -47,20 +50,21 @@ export function AppShell({ children }: { children: ReactNode }) {
       {!focus && (
         <header className="sticky top-0 z-30 border-b border-line bg-white">
           <div className="mx-auto flex h-[calc(var(--header)-1px)] max-w-[1180px] items-center justify-between gap-3 px-4 sm:px-8">
-            <Link href="/" className="font-round flex items-center gap-2 text-[1.35rem]">
+            <Link href="/" className="mascot font-round flex items-center gap-2 text-[1.35rem]">
               <Mascot size={36} />
               SPEAK LAB
             </Link>
             <div className="flex items-center gap-1">
-              <nav aria-label="주요 메뉴" className="hidden rounded-full bg-soft p-1 md:flex">
+              <nav aria-label="주요 메뉴" className="relative hidden rounded-full bg-soft p-1 md:flex">
+                <SlidePill active={path} className="rounded-full bg-main" />
                 {[...NAV, LECTURES].map((n) => (
                   <Link
                     key={n.href}
                     href={n.href}
                     aria-current={isActive(n.href) ? "page" : undefined}
-                    className={`flex min-h-[42px] items-center rounded-full px-3 text-[0.95rem] font-semibold transition-colors lg:px-4 ${isActive(n.href) ? "bg-main text-white" : "text-ink-muted hover:text-ink"}`}
+                    className={`relative flex min-h-[42px] items-center rounded-full px-3 text-[0.95rem] font-semibold transition-colors lg:px-4 ${isActive(n.href) ? "text-white" : "text-ink-muted hover:text-ink"}`}
                   >
-                    {n.label}
+                    <span className="relative">{n.label}</span>
                   </Link>
                 ))}
               </nav>
@@ -111,7 +115,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white px-2 pt-1.5 md:hidden"
           style={{ paddingBottom: "max(6px, env(safe-area-inset-bottom))" }}
         >
-          <div className="mx-auto flex max-w-lg">
+          <div className="relative mx-auto flex max-w-lg">
+            <SlidePill active={path} className="rounded-2xl bg-tint" />
             {NAV.map((n) => {
               const active = isActive(n.href);
               return (
@@ -119,10 +124,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                   key={n.href}
                   href={n.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-xs font-semibold ${active ? "bg-tint text-main" : "text-ink-muted"}`}
+                  className={`relative flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-xs font-semibold transition-colors ${active ? "text-main" : "text-ink-muted"}`}
                 >
-                  <Icon name={n.icon} size={21} />
-                  {n.label}
+                  <Icon name={n.icon} size={21} className="relative" />
+                  <span className="relative">{n.label}</span>
                 </Link>
               );
             })}
@@ -132,5 +137,6 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {ready && data && !data.settings.onboarded && <Onboarding />}
     </FocusCtx.Provider>
+    </MotionConfig>
   );
 }

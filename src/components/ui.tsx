@@ -15,9 +15,9 @@ export function PageHeader({ title, children }: { title: ReactNode; children?: R
 export function Page({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.22, ease: "easeOut" }}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className={`mx-auto w-full px-4 pt-6 sm:px-8 sm:pt-10 ${wide ? "max-w-[1180px]" : "max-w-5xl"}`}
     >
       {children}

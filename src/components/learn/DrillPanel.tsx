@@ -1,6 +1,8 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
+import { Mascot } from "@/components/AppShell";
 import { Icon } from "@/components/Icon";
 import type { Drill } from "@/content/lessons";
 import { speak, stopSpeaking } from "@/lib/audio/sound";
@@ -44,7 +46,7 @@ export function DrillPanel({ title, items }: { title: string; items: DrillItem[]
         {title}
         <span className="num flex items-center gap-2 text-sm">
           {said}/{items.length}
-          <Icon name="chev" size={18} className={open ? "rotate-180" : ""} />
+          <Icon name="chev" size={18} className={`transition-transform ${open ? "rotate-180" : ""}`} />
         </span>
       </button>
       <div className={`${open ? "block" : "hidden"} px-5 pb-5 lg:block lg:pt-5`}>
@@ -64,17 +66,25 @@ export function DrillPanel({ title, items }: { title: string; items: DrillItem[]
               onClick={() => go(n)}
               className="flex h-8 min-w-0 flex-1 items-center"
             >
-              <span className={`h-2 w-full rounded-full ${result?.done.includes(x.key) ? "bg-main" : result?.stuck.includes(x.key) ? "bg-rec" : "bg-line"} ${n === i ? "outline-2 outline-offset-2 outline-main" : ""}`} />
+              <span className={`h-2 w-full overflow-hidden rounded-full bg-line ${n === i ? "outline-2 outline-offset-2 outline-main" : ""}`}>
+                <motion.span
+                  className={`block h-full origin-left rounded-full ${result?.stuck.includes(x.key) ? "bg-rec" : "bg-main"}`}
+                  initial={false}
+                  animate={{ scaleX: result?.done.includes(x.key) || result?.stuck.includes(x.key) ? 1 : 0 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </span>
             </button>
           ))}
         </div>
 
+        <AnimatePresence mode="wait" initial={false}>
         {item ? (
-          <div className="mt-3">
+          <motion.div key={item.key} className="mt-3" initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -28 }} transition={{ duration: 0.18, ease: "easeOut" }}>
             <p className="text-[1.05rem] font-semibold leading-relaxed">{item.drill.q}</p>
             <div aria-live="polite">
               {visible && (
-                <div className="clay-sunk mt-3 p-4">
+                <motion.div className="clay-sunk mt-3 p-4" initial={item.drill.read ? false : { opacity: 0, y: 10, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 420, damping: 28 }}>
                   {item.drill.en && (
                     <div className="flex items-start justify-between gap-2">
                       <p lang="en" className="text-[1.1rem] font-semibold leading-relaxed">
@@ -87,7 +97,7 @@ export function DrillPanel({ title, items }: { title: string; items: DrillItem[]
                   )}
                   {item.drill.ans && <p className="leading-relaxed">{item.drill.ans}</p>}
                   {item.drill.tip && <p className="mt-2 text-sm text-ink-muted">{item.drill.tip}</p>}
-                </div>
+                </motion.div>
               )}
             </div>
             {visible ? (
@@ -104,16 +114,20 @@ export function DrillPanel({ title, items }: { title: string; items: DrillItem[]
                 말해 보고 답 확인
               </button>
             )}
-          </div>
+          </motion.div>
         ) : (
-          <div className="mt-4">
+          <motion.div key="end" className="mt-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <motion.div className="mb-2 w-fit" initial={{ scale: 0.4, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 380, damping: 11 }}>
+              <Mascot size={52} />
+            </motion.div>
             <p className="font-semibold">여기까지 모두 말해 봤어요.</p>
             <p className="mt-1 text-sm text-ink-muted">막힌 연습은 복습에 모아 뒀어요.</p>
             <button type="button" className="btn mt-4 w-full" onClick={() => go(0)}>
               <Icon name="retry" size={16} /> 처음부터 다시
             </button>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </div>
     </div>
   );
