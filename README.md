@@ -62,9 +62,9 @@ src/
 
 ## 원어민 음성 (TTS)
 
-- 콘텐츠 버전 5까지의 문장(221) · Part 3/4 질문 · 예시 답변은 **Kokoro-82M**(Apache-2.0, 오픈소스 뉴럴 TTS, 미국 여성 음성 `af_heart`)으로 미리 합성해 `public/tts/*.mp3`(64kbps, 모든 브라우저 재생)로 포함했습니다. API 키·런타임 비용 없음, 모든 브라우저에서 동일한 음질.
-- `src/content/tts-manifest.json`이 정규화 텍스트 → 파일 id를 매핑하고, 목록에 없는 문장(사용자 등록, 버전 6에서 추가한 문장·문제·배우기 예문)은 브라우저 speechSynthesis로 대체합니다.
-- 콘텐츠를 추가하면 음성을 다시 생성하세요: `cd scripts/tts && npm i && npx tsx dump.ts && node gen.mjs` (없는 파일만 생성, `ffmpeg` 필요). 현재 273개 녹음.
+- 기본 제공 문장(261) · Part 3/4 질문 · 예시 답변 · 배우기 예문과 연습은 **Kokoro-82M**(Apache-2.0, 오픈소스 뉴럴 TTS, 미국 여성 음성 `af_heart`)으로 미리 합성해 `public/tts/*.mp3`(64kbps, 모든 브라우저 재생)로 포함했습니다. API 키·런타임 비용 없음, 모든 브라우저에서 동일한 음질.
+- `src/content/tts-manifest.json`이 정규화 텍스트 → 파일 id를 매핑하고, 목록에 없는 문장(사용자 등록)은 브라우저 speechSynthesis로 대체합니다.
+- 콘텐츠를 추가하면 음성을 다시 생성하세요: `cd scripts/tts && npm i && npx tsx dump.ts && node gen.mjs` (없는 파일만 생성, `ffmpeg` 필요). 현재 553개 녹음.
 
 ## 배우기 콘텐츠 (`src/content/lessons`)
 
@@ -113,7 +113,6 @@ src/
 - 브라우저 저장소는 사용자가 사이트 데이터를 지우면 삭제됩니다 → 설정에서 정기 내보내기 권장, "영구 저장 요청" 제공.
 - Pretendard는 CDN에서 로드합니다(오프라인 시 시스템 서체).
 - Part 2 사진은 단순 일러스트 8종입니다.
-- 버전 6에서 추가한 영어는 원어민 녹음이 없어 브라우저 음성으로 읽습니다.
 
 ## 다음 단계
 
