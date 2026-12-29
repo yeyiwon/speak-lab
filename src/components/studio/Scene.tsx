@@ -133,5 +133,128 @@ export function Scene({ id }: { id: SceneId }) {
           </g>
         </Frame>
       );
+    case "library":
+      return (
+        <Frame bg="#f4efe6" label="도서관 사진 예시: 책이 가득한 카트를 미는 안경 쓴 초록 카디건 여자, 오른쪽 책상에서 노트북을 쓰는 학생, 뒤쪽의 높은 책장들">
+          {[14, 142, 270].map((x, k) => (
+            <g key={x}>
+              <rect x={x} y={18} width={116} height={138} rx={6} fill="#8a6a4f" />
+              {[0, 1, 2].map((r) => (
+                <g key={r}>
+                  <rect x={x + 7} y={26 + r * 43} width={102} height={36} fill="#6b4f3a" />
+                  {Array.from({ length: 9 }, (_, i) => (
+                    <rect key={i} x={x + 9 + i * 11} y={32 + r * 43 + ((i + r + k) % 3) * 3} width={9} height={30 - ((i + r + k) % 3) * 3} rx={1.5} fill={["#4c6f93", "#d9534f", "#f2c94c", "#3f8a6b", "#cfe3f5"][(i * 2 + r + k) % 5]} />
+                  ))}
+                </g>
+              ))}
+            </g>
+          ))}
+          <rect x="0" y="190" width="400" height="70" fill="#dccbb2" />
+          <Person x={112} y={150} s={1.15} shirt="#3f8a6b" longHair hair="#5b3a29" armUp />
+          <g fill="none" stroke="#1c1d1f" strokeWidth="1.8">
+            <circle cx="107" cy="130" r="4.500" />
+            <circle cx="118" cy="130" r="4.500" />
+          </g>
+          <rect x="140" y="172" width="78" height="8" rx="3" fill="#5a5f66" />
+          <rect x="140" y="206" width="78" height="8" rx="3" fill="#5a5f66" />
+          <path d="M142 156v62M216 172v46" stroke="#5a5f66" strokeWidth="4" />
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <g key={i}>
+              <rect x={150 + i * 9} y={152} width={8} height={20} rx={1.5} fill={["#d9534f", "#4c6f93", "#f2c94c"][i % 3]} />
+              <rect x={150 + i * 9} y={187} width={8} height={19} rx={1.5} fill={["#3f8a6b", "#f2c94c", "#4c6f93"][i % 3]} />
+            </g>
+          ))}
+          <circle cx="152" cy="222" r="6" fill="#303337" />
+          <circle cx="206" cy="222" r="6" fill="#303337" />
+          <Person x={330} y={164} shirt="#8fb2d5" skin={SKIN[2]} sit />
+          <rect x="264" y="192" width="120" height="10" rx="5" fill="#8a6a4f" />
+          <path d="M272 202v38M376 202v38" stroke="#8a6a4f" strokeWidth="7" />
+          <path d="M286 172h34l5 20h-34z" fill="#9aa1a9" />
+        </Frame>
+      );
+    case "station":
+      return (
+        <Frame bg="#e7edf3" label="기차역 사진 예시: 여행 가방을 옆에 두고 휴대폰을 보는 남자, 그 옆에서 기다리는 빨간 코트의 여자, 뒤에 멈춰 선 파란 기차, 벽의 큰 시계">
+          <rect x="0" y="0" width="400" height="62" fill="#cbd5df" />
+          <circle cx="318" cy="32" r="23" fill="#fff" stroke="#303337" strokeWidth="4" />
+          <path d="M318 32V17M318 32l10 6" stroke="#303337" strokeWidth="3" strokeLinecap="round" />
+          <rect x="-20" y="74" width="440" height="108" rx="16" fill="#2f6fb5" />
+          <rect x="-20" y="150" width="440" height="9" fill="#fff" />
+          {[14, 84, 236, 306].map((x) => (
+            <rect key={x} x={x} y={92} width={56} height={40} rx={7} fill="#cfe3f5" />
+          ))}
+          <rect x="158" y="88" width="62" height="94" rx="5" fill="#24578f" />
+          <path d="M189 88v94" stroke="#cfe3f5" strokeWidth="2" />
+          <rect x="0" y="188" width="400" height="72" fill="#b9c0c8" />
+          <rect x="0" y="188" width="400" height="8" fill="#f2c94c" />
+          <Person x={172} y={166} s={1.15} shirt="#303337" skin={SKIN[0]} />
+          <rect x="183" y="160" width="9" height="15" rx="2" fill="#1c1d1f" stroke="#fff" />
+          <path d="M132 190v-26h14v26" stroke="#5a5f66" strokeWidth="3" fill="none" />
+          <rect x="122" y="190" width="34" height="46" rx="6" fill="#c8945c" />
+          <path d="M132 196v34M146 196v34" stroke="#a87842" strokeWidth="3" />
+          <Person x={240} y={166} s={1.15} shirt="#c73a4b" longHair hair="#1c1d1f" skin={SKIN[3]} />
+          <path d="M224 196h32l4 22h-40z" fill="#c73a4b" />
+        </Frame>
+      );
+    case "classroom":
+      return (
+        <Frame bg="#f6f3ea" label="교실 사진 예시: 왼쪽에서 칠판에 글을 쓰는 흰 셔츠와 긴 치마의 선생님, 책상에 앉은 학생 세 명 중 손을 든 한 명, 벽의 둥근 시계">
+          <rect x="24" y="26" width="262" height="108" rx="6" fill="#2f5d4b" stroke="#a8865f" strokeWidth="7" />
+          <path d="M130 58h96M130 78h118M130 98h70" stroke="#f4f8fc" strokeWidth="4" strokeLinecap="round" strokeDasharray="22 7" />
+          <circle cx="342" cy="58" r="26" fill="#fff" stroke="#303337" strokeWidth="4" />
+          <path d="M342 58V40M342 58h12" stroke="#303337" strokeWidth="3" strokeLinecap="round" />
+          <rect x="0" y="186" width="400" height="74" fill="#dccbb2" />
+          <Person x={82} y={130} s={1.15} shirt="#fff" longHair hair="#5b3a29" armUp />
+          <path d="M67 158h30l7 42H60z" fill="#4c6f93" />
+          {[190, 268, 346].map((x, i) => (
+            <g key={x}>
+              <Person x={x} y={180} shirt={["#f2c94c", "#8fb2d5", "#d9534f"][i]} skin={SKIN[i]} hair={["#1c1d1f", "#5b3a29", "#1c1d1f"][i]} sit />
+              {i === 1 && <path d="M280 184l12-36" stroke="#8fb2d5" strokeWidth="8" strokeLinecap="round" />}
+              {i === 1 && <circle cx="294" cy="142" r="5.500" fill={SKIN[1]} />}
+              <rect x={x - 30} y={208} width={60} height={9} rx={4} fill="#a8865f" />
+              <path d={`M${x - 24} 217v30M${x + 24} 217v30`} stroke="#8a6a4f" strokeWidth="5" />
+              <rect x={x - 12} y={202} width={22} height={6} rx={1.5} fill="#fff" stroke="#9aa1a9" />
+            </g>
+          ))}
+        </Frame>
+      );
+    case "street":
+      return (
+        <Frame bg="#dcecf8" label="거리 사진 예시: 노란 헬멧을 쓰고 자전거를 타는 남자, 왼쪽 인도에서 쇼핑백을 들고 걷는 여자, 길가에 세워진 차들, 배경의 알록달록한 간판 가게들">
+          {[["#f0a23b", "BAKERY"], ["#3f8a6b", "FLOWERS"], ["#d9534f", "BOOKS"], ["#4c6f93", "SHOES"]].map(([c, t], i) => (
+            <g key={t}>
+              <rect x={i * 100} y={20} width={98} height={122} fill={["#f4e3cf", "#e9e4f0", "#f7edd8", "#e2ebe4"][i]} />
+              <rect x={i * 100 + 6} y={56} width={86} height={22} rx={5} fill={c} />
+              <text x={i * 100 + 49} y={72} textAnchor="middle" fontSize="13" fontWeight="800" fill="#fff">{t}</text>
+              <rect x={i * 100 + 12} y={88} width={42} height={36} rx={4} fill="#cfe3f5" />
+              <rect x={i * 100 + 62} y={88} width={24} height={54} rx={3} fill="#8a6a4f" />
+            </g>
+          ))}
+          <rect x="0" y="142" width="400" height="34" fill="#d5d9de" />
+          <rect x="0" y="176" width="400" height="84" fill="#7b838d" />
+          <path d="M0 248h400" stroke="#fff" strokeWidth="4" strokeDasharray="26 18" />
+          {[[146, "#2f6fb5"], [226, "#f4f8fc"], [306, "#c73a4b"]].map(([x, c]) => (
+            <g key={x} transform={`translate(${x} 150)`}>
+              <path d="M12 12Q18 0 28 0h18q10 0 16 12z" fill="#cfe3f5" stroke={String(c)} strokeWidth="4" />
+              <rect x="0" y="11" width="74" height="19" rx="8" fill={String(c)} />
+              <circle cx="17" cy="31" r="8" fill="#1c1d1f" />
+              <circle cx="57" cy="31" r="8" fill="#1c1d1f" />
+            </g>
+          ))}
+          <Person x={62} y={118} shirt="#8a5fa8" longHair hair="#5b3a29" skin={SKIN[3]} />
+          <path d="M72 142v8M86 142v8" stroke="#5b3a29" strokeWidth="2" />
+          <rect x="69" y="149" width="20" height="24" rx="2" fill="#f0a23b" />
+          <g fill="none" stroke="#1c1d1f" strokeWidth="4">
+            <circle cx="176" cy="226" r="19" />
+            <circle cx="246" cy="226" r="19" />
+            <path d="M176 226l20-30h38l12 30M196 196l16 30h-36M212 226l22-30M234 196l-3-12h10" stroke="#d9534f" />
+          </g>
+          <path d="M198 190l24 14-6 20" stroke="#303337" strokeWidth="9" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M202 154q-10 12-6 38h16l8-34z" fill="#8fb2d5" />
+          <path d="M212 162l24 20" stroke="#8fb2d5" strokeWidth="8" strokeLinecap="round" />
+          <circle cx="214" cy="140" r="12" fill={SKIN[0]} />
+          <path d="M200 138a14 13 0 0 1 28 0z" fill="#f2c94c" />
+        </Frame>
+      );
   }
 }

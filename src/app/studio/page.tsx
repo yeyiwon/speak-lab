@@ -57,7 +57,7 @@ function Studio() {
 
   return (
     <Page>
-      <PageHeader eyebrow="Speaking Studio" title={"실전"} />
+      <PageHeader title={"실전"} />
 
       <div role="tablist" aria-label="파트 선택" className="mt-8 flex gap-2 overflow-x-auto no-scrollbar pb-3 pt-1">
         {PARTS.map((p) => (
@@ -69,7 +69,7 @@ function Studio() {
               setPart(p);
               router.replace(`/studio?part=${p}`, { scroll: false });
             }}
-            className={`btn shrink-0 !rounded-2xl ${part === p ? "!bg-graphite-900 !text-glacier-50" : ""}`}
+            className={`btn shrink-0 !rounded-2xl ${part === p ? "!bg-main !text-white" : ""}`}
           >
             Part {p}
             <span className="text-xs font-semibold opacity-70">{PART_SPECS[p].questions}</span>
@@ -79,15 +79,15 @@ function Studio() {
 
       <motion.section key={part} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-4 grid gap-6 lg:grid-cols-[1fr_320px]">
         <div>
-          <div className="clay-graphite p-6 sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-glacier-300">{spec.nameEn}</p>
+          <div className="clay-tint p-6 sm:p-8">
+            <p className="text-xs font-semibold text-ink-muted">{spec.nameEn}</p>
             <p className="mt-1 text-[1.8rem] font-bold">{spec.nameKo}</p>
             <div className="mt-5 flex flex-wrap gap-6">
               {spec.readSec && <Timing label="자료 읽기" sec={[spec.readSec]} />}
               <Timing label="준비" sec={spec.prepSec} />
               <Timing label="답변" sec={spec.respSec} />
             </div>
-            <p className="mt-5 text-xs text-glacier-300">
+            <p className="mt-5 text-xs text-ink-muted">
               출처: {ETS_SOURCE.publisher},{" "}
               <a href={ETS_SOURCE.url} target="_blank" rel="noreferrer" className="underline underline-offset-2">
                 {ETS_SOURCE.title}
@@ -132,7 +132,7 @@ function Studio() {
                 type="button"
                 aria-pressed={mode === m}
                 onClick={() => setMode(m)}
-                className={`min-h-[40px] rounded-full text-sm font-bold transition ${mode === m ? "bg-graphite-900 text-glacier-50 shadow-md" : ""}`}
+                className={`min-h-[40px] rounded-full text-sm font-bold transition ${mode === m ? "bg-main text-white shadow-md" : ""}`}
               >
                 {m === "exam" ? "시험 시간" : "자유 연습"}
               </button>
@@ -157,7 +157,7 @@ function Timing({ label, sec }: { label: string; sec: number[] }) {
   const uniq = Array.from(new Set(sec));
   return (
     <div>
-      <p className="text-xs font-bold text-glacier-300">{label}</p>
+      <p className="text-xs font-bold text-ink-muted">{label}</p>
       <p className="num mt-1 text-2xl font-bold">{uniq.length === 1 ? `${uniq[0]}초` : sec.join(" / ") + "초"}</p>
     </div>
   );
@@ -167,9 +167,9 @@ function Slider({ label, value, set, min, max }: { label: string; value: number;
   return (
     <label className="block">
       <span className="flex justify-between text-sm font-semibold">
-        {label} <span className="num text-glacier-600">{value}초</span>
+        {label} <span className="num text-main">{value}초</span>
       </span>
-      <input type="range" min={min} max={max} step={1} value={value} onChange={(e) => set(Number(e.target.value))} className="mt-3 w-full accent-[#1c1d1f]" />
+      <input type="range" min={min} max={max} step={1} value={value} onChange={(e) => set(Number(e.target.value))} className="mt-3 w-full accent-main" />
     </label>
   );
 }

@@ -7,7 +7,7 @@ import { PART_SPECS } from "./exam";
  * from any textbook or lecture.
  */
 
-export type SceneId = "cafe" | "office" | "market" | "park";
+export type SceneId = "cafe" | "office" | "market" | "park" | "library" | "station" | "classroom" | "street";
 
 export type SetContext =
   | { kind: "none" }
@@ -454,7 +454,284 @@ const EXTRA_SETS: QuestionSet[] = [
   },
 ];
 
-export const QUESTION_SETS: QuestionSet[] = [...BASE_SETS, ...EXTRA_SETS].sort((a, b) => a.part - b.part);
+
+/* ───────── v3: more sets, original SPEAK LAB writing ───────── */
+const MORE_SETS: QuestionSet[] = [
+  {
+    id: "p1-d",
+    part: 1,
+    title: "도서관 안내 · 여행사 광고",
+    context: { kind: "none" },
+    questions: [
+      q(1, 0, { id: "p1-d-1", qNo: 1, prompt: "Welcome to the Oakwood Public Library. During the summer, we will offer free reading programs, computer classes, and weekend movies. To sign up, please speak with a librarian at the information desk. Space is limited, so we recommend registering early.", sample: "", tip: "reading programs, computer classes, and weekend movies는 올리고, 올리고, 내려요. To sign up 뒤에서 짧게 쉬세요." }),
+      q(1, 1, { id: "p1-d-2", qNo: 2, prompt: "Are you dreaming of a relaxing vacation? Let Blue Coast Travel plan it for you! We offer affordable flights, comfortable hotels, and guided tours in over thirty countries. Book before June fifteenth and receive a free airport ride.", sample: "", tip: "첫 질문은 끝을 올려요. thirty와 fifteenth는 강세 자리를 구별해서 읽으세요." }),
+    ],
+  },
+  {
+    id: "p1-e",
+    part: 1,
+    title: "교통 방송 · 연사 소개",
+    context: { kind: "none" },
+    questions: [
+      q(1, 0, { id: "p1-e-1", qNo: 1, prompt: "Good evening. This is Kevin Hart with your traffic update. Because of road repairs, two lanes on Highway 16 are closed tonight. Drivers should expect delays near the airport, the stadium, and the city bridge. The road will reopen at six tomorrow morning.", sample: "", tip: "Because of road repairs 뒤에서 쉬고, 바뀐 정보인 two lanes와 closed에 힘을 주세요." }),
+      q(1, 1, { id: "p1-e-2", qNo: 2, prompt: "Thank you all for joining us this afternoon. Our next speaker, Professor Diane Walsh, has studied sleep for more than twenty years. Today, she will explain why rest matters, how stress affects us, and what we can do to sleep better.", sample: "", tip: "Professor Diane Walsh 앞뒤로 쉬어요. why, how, what으로 시작하는 세 덩어리는 나열 억양으로 읽으세요." }),
+    ],
+  },
+  {
+    id: "p1-f",
+    part: 1,
+    title: "전화 안내 · 신제품 광고",
+    context: { kind: "none" },
+    questions: [
+      q(1, 0, { id: "p1-f-1", qNo: 1, prompt: "You have reached the customer service center of Northline Electronics. All of our staff are helping other customers right now. For repairs, deliveries, or refunds, please leave your name, phone number, and order number after the tone. We will call you back within one business day.", sample: "", tip: "or와 and로 이어지는 나열이 두 번 나와요. within one business day는 끊지 말고 한 덩어리로 읽으세요." }),
+      q(1, 1, { id: "p1-f-2", qNo: 2, prompt: "Say goodbye to cold coffee! The new Warmly travel cup keeps your drinks hot for up to eight hours. It is light, easy to clean, and available in five colors. Visit your nearest store today, or order online for free delivery.", sample: "", tip: "밝은 목소리로 읽되 eight hours, five colors, free delivery에 힘을 주세요." }),
+    ],
+  },
+  {
+    id: "p2-c",
+    part: 2,
+    title: "도서관 · 기차역",
+    context: { kind: "none" },
+    questions: [
+      q(2, 0, { id: "p2-c-1", qNo: 3, scene: "library", prompt: "Describe the picture in as much detail as you can.", sample: "This picture was taken in a library. The first thing I can see is a woman pushing a cart filled with books. She is wearing glasses and a green cardigan. On the right side of the picture, a student is sitting at a desk and typing on a laptop. In the background, there are tall shelves filled with books. It looks like a quiet afternoon.", tip: "a cart filled with books처럼 ‘가득 찬’을 붙이면 사물 설명이 길어져요." }),
+      q(2, 1, { id: "p2-c-2", qNo: 4, scene: "station", prompt: "Describe the picture in as much detail as you can.", sample: "This is a picture of a train station. In the middle of the picture, a man with a suitcase is standing on the platform. He is looking at his phone. Next to him, a woman in a red coat is waiting for the train. Behind them, a blue train is stopped at the platform. There is also a large clock on the wall. I think they are going on a trip because the man has a suitcase.", tip: "마지막은 I think ... because ...로 근거를 붙여 추측하세요." }),
+    ],
+  },
+  {
+    id: "p2-d",
+    part: 2,
+    title: "교실 · 거리",
+    context: { kind: "none" },
+    questions: [
+      q(2, 0, { id: "p2-d-1", qNo: 3, scene: "classroom", prompt: "Describe the picture in as much detail as you can.", sample: "This picture was taken in a classroom. On the left side of the picture, a teacher is writing on the board. She is wearing a white shirt and a long skirt. In front of her, three students are sitting at their desks. One of them is raising his hand. On the wall, I can see a round clock. It seems like they are having an interesting lesson.", tip: "One of them is ...로 여럿 가운데 한 사람을 골라 말하면 문장이 하나 더 생겨요." }),
+      q(2, 1, { id: "p2-d-2", qNo: 4, scene: "street", prompt: "Describe the picture in as much detail as you can.", sample: "This is a picture of a city street. The first thing I can see is a man riding a bicycle. He is wearing a yellow helmet. On the left side, a woman is walking on the sidewalk with a shopping bag. Several cars are parked along the street. In the background, there are some shops with colorful signs. Overall, it looks like a nice day to be outside.", tip: "Several cars are parked처럼 세워진 물건은 be parked로 말해요." }),
+    ],
+  },
+  {
+    id: "p3-e",
+    part: 3,
+    title: "대중교통 설문",
+    context: { kind: "scenario", text: "Imagine that a transportation company is doing research in your city. You have agreed to participate in a telephone interview about public transportation." },
+    questions: [
+      q(3, 0, { id: "p3-e-1", qNo: 5, prompt: "How often do you use public transportation, and where do you usually go?", sample: "I use public transportation almost every day, and I usually go to my office downtown.", tip: "빈도와 목적지를 한 문장에 넣으세요." }),
+      q(3, 1, { id: "p3-e-2", qNo: 6, prompt: "What do you usually do while you are on a bus or a train?", sample: "I usually listen to music or read the news on my phone. It helps the time go faster.", tip: "동작 두 개를 or로 잇고 이유 한 문장." }),
+      q(3, 2, { id: "p3-e-3", qNo: 7, prompt: "What could be done to improve public transportation in your area?", sample: "I think there should be more buses at night. First, many people work late, but the last bus leaves at eleven. Also, taking a taxi costs too much. For example, last week I missed the last bus and paid twenty dollars to get home. If there were more night buses, people could travel safely and save money.", tip: "개선 질문은 there should be more ...로 시작하세요." }),
+    ],
+  },
+  {
+    id: "p3-f",
+    part: 3,
+    title: "커피숍 이야기",
+    context: { kind: "scenario", text: "Imagine that a friend is visiting your town. You are having a telephone conversation about coffee shops." },
+    questions: [
+      q(3, 0, { id: "p3-f-1", qNo: 5, prompt: "Is there a good coffee shop near your home, and how far is it?", sample: "Yes, there is a good coffee shop near my home. It's only a five-minute walk.", tip: "Is there로 물으면 Yes, there is로 받아요." }),
+      q(3, 1, { id: "p3-f-2", qNo: 6, prompt: "What time is it usually less crowded?", sample: "It's usually less crowded before ten in the morning, so I like to go there early.", tip: "때를 말하고 so로 내 습관을 붙이세요." }),
+      q(3, 2, { id: "p3-f-3", qNo: 7, prompt: "Would you recommend that I study there? Why or why not?", sample: "Yes, I would definitely recommend it. First, the tables are large, so you can use your laptop comfortably. Also, the music is quiet, and the Internet is fast. For example, I studied there for three hours last Sunday, and nobody bothered me. But it gets busy after lunch, so you should go in the morning.", tip: "추천 질문은 I would recommend it로 받고 이유 두 개를 말하세요." }),
+    ],
+  },
+  {
+    id: "p3-g",
+    part: 3,
+    title: "온라인 쇼핑 설문",
+    context: { kind: "scenario", text: "Imagine that an online store is doing research in your country. You have agreed to participate in a telephone interview about online shopping." },
+    questions: [
+      q(3, 0, { id: "p3-g-1", qNo: 5, prompt: "When was the last time you bought something online, and what did you buy?", sample: "The last time I bought something online was last weekend. I bought a pair of running shoes.", tip: "The last time I ... was로 받아요." }),
+      q(3, 1, { id: "p3-g-2", qNo: 6, prompt: "Do you usually read customer reviews before you buy a product? Why or why not?", sample: "Yes, I do. Reviews show real photos, so I can check the size and color before I buy anything.", tip: "Yes, I do 다음에 이유를 바로 붙이세요." }),
+      q(3, 2, { id: "p3-g-3", qNo: 7, prompt: "Which of the following would most encourage you to shop at an online store: low prices, fast delivery, or easy returns?", sample: "Easy returns would encourage me the most. When I buy clothes online, I can't try them on, so sometimes they don't fit. If returns are easy, I can shop without worrying. For example, last month I ordered a jacket that was too big, but the store changed it for free in two days. That's why I still shop there.", tip: "셋 중 하나만 고르고 나머지는 말하지 않아도 돼요." }),
+    ],
+  },
+  {
+    id: "p3-h",
+    part: 3,
+    title: "동네 공원 설문",
+    context: { kind: "scenario", text: "Imagine that a local newspaper is writing an article about parks. You have agreed to participate in a telephone interview." },
+    questions: [
+      q(3, 0, { id: "p3-h-1", qNo: 5, prompt: "How often do you visit a park, and what do you do there?", sample: "I visit a park about twice a week, and I usually take a walk or ride my bike.", tip: "횟수와 하는 일, 두 가지를 모두 답하세요." }),
+      q(3, 1, { id: "p3-h-2", qNo: 6, prompt: "Do more people in your area use parks now than in the past?", sample: "Yes, I think so. There are new walking paths and benches, so more families come on weekends.", tip: "변화의 이유를 There are new ...로 말해요." }),
+      q(3, 2, { id: "p3-h-3", qNo: 7, prompt: "Do you think cities should spend more money on parks? Why?", sample: "Yes, I think cities should spend more money on parks. First, parks help people stay healthy because they can exercise for free. Also, they are good places for neighbors to meet. For example, my city opened a small park last year, and now my parents walk there with their friends every evening. That's why I think parks are worth the money.", tip: "should로 물으면 should로 받아요." }),
+    ],
+  },
+  {
+    id: "p3-i",
+    part: 3,
+    title: "외국어 공부 통화",
+    context: { kind: "scenario", text: "Imagine that you are talking on the telephone with a coworker. You are talking about learning languages." },
+    questions: [
+      q(3, 0, { id: "p3-i-1", qNo: 5, prompt: "What language are you learning now, and how long have you studied it?", sample: "I'm learning English now, and I have studied it for about ten years.", tip: "How long have you는 have + p.p.로 받아요." }),
+      q(3, 1, { id: "p3-i-2", qNo: 6, prompt: "Where do you usually study, and why do you study there?", sample: "I usually study at a library near my home because it's quiet and I can focus better.", tip: "장소 뒤에 because를 바로 붙이세요." }),
+      q(3, 2, { id: "p3-i-3", qNo: 7, prompt: "What is the best way to improve speaking skills in a foreign language?", sample: "I think the best way is to record your own voice. First, you can hear mistakes that you don't notice while speaking. Also, you can compare your recordings and see your progress. For example, I recorded one answer every day for a month, and I stopped making the same grammar mistakes. It's free, and you can do it anywhere.", tip: "방법을 물으면 the best way is to + 동사로 답해요." }),
+    ],
+  },
+  {
+    id: "p3-j",
+    part: 3,
+    title: "집안일과 여가 설문",
+    context: { kind: "scenario", text: "Imagine that a lifestyle magazine is doing research. You have agreed to participate in a telephone interview about housework." },
+    questions: [
+      q(3, 0, { id: "p3-j-1", qNo: 5, prompt: "Who does most of the housework in your home, and how often do you clean?", sample: "My brother and I share the housework, and we clean the house every Saturday morning.", tip: "사람과 횟수를 모두 답하세요." }),
+      q(3, 1, { id: "p3-j-2", qNo: 6, prompt: "What kind of housework do you dislike the most, and why?", sample: "I dislike washing the dishes the most because it takes a long time and my hands get dry.", tip: "dislike 뒤에는 -ing를 쓰세요." }),
+      q(3, 2, { id: "p3-j-3", qNo: 7, prompt: "Do you think robots will do most of our housework in the future? Why or why not?", sample: "Yes, I think robots will do most of our housework. First, technology is getting better and cheaper every year. Also, people are busy, so they want more free time. For example, I bought a robot vacuum last year, and it cleans my floor while I'm at work. I believe there will be robots for cooking and laundry soon.", tip: "미래 질문은 will로 받고 지금 있는 물건을 예로 드세요." }),
+    ],
+  },
+  {
+    id: "p4-d",
+    part: 4,
+    title: "마케팅 세미나 일정",
+    readSec: PART_SPECS[4].readSec,
+    context: {
+      kind: "schedule",
+      intro: "Hi, I'm planning to attend the marketing seminar this month, but I can't find the program. I hope you can answer some questions.",
+      title: "Small Business Marketing Seminar",
+      subtitle: "Friday, September 18 · Harbor Hotel, 2nd floor · $40 (lunch included)",
+      columns: ["Time", "Program", "Speaker"],
+      rows: [
+        ["9:00 – 9:30 a.m.", "Registration", "—"],
+        ["9:30 – 10:30 a.m.", "Talk: Finding Your Customers", "Nina Torres"],
+        ["10:45 a.m. – 12:00 p.m.", "Workshop: Writing Online Ads", "Paul Greene"],
+        ["12:00 – 1:00 p.m.", "Lunch", "—"],
+        ["1:00 – 2:00 p.m.", "Talk: Using Social Media", "Nina Torres"],
+        ["2:00 – 3:00 p.m.", "Panel Discussion (moved from 3:00)", "All speakers"],
+      ],
+    },
+    questions: [
+      q(4, 0, { id: "p4-d-1", qNo: 8, prompt: "Where will the seminar be held, and what time does the first talk begin?", sample: "The seminar will be held on the second floor of the Harbor Hotel, and the first talk begins at 9:30 a.m.", tip: "장소는 in/on/at을 붙여 문장으로 바꾸세요." }),
+      q(4, 1, { id: "p4-d-2", qNo: 9, prompt: "I heard that I need to bring my own lunch. Is that right?", sample: "No, you don't need to bring your lunch. The fee is 40 dollars, and lunch is included.", tip: "아니라고 먼저 답하고 표의 근거를 말하세요." }),
+      q(4, 2, { id: "p4-d-3", qNo: 10, repeat: true, prompt: "Can you tell me about all the sessions that Nina Torres will lead?", sample: "Sure. Nina Torres will lead two sessions by herself. First, she will give a talk on finding your customers from 9:30 to 10:30 a.m. After lunch, she will give another talk on using social media from 1 to 2 p.m. She will also join the panel discussion at 2.", tip: "같은 이름이 나오는 줄을 모두 찾고, 모든 연사가 나오는 순서도 확인하세요." }),
+    ],
+  },
+  {
+    id: "p4-e",
+    part: 4,
+    title: "지원자 이력서",
+    readSec: PART_SPECS[4].readSec,
+    context: {
+      kind: "schedule",
+      intro: "Hello, this is Grace. I'm going to interview Daniel Foster this afternoon, but I don't have his résumé. Can you help me?",
+      title: "Résumé — Daniel Foster",
+      subtitle: "Position wanted: Hotel Manager",
+      columns: ["Section", "Details", "Year"],
+      rows: [
+        ["Education", "Master's degree, Hotel Management, Lakeview University", "2016"],
+        ["Education", "Bachelor's degree, Business, Central College", "2013"],
+        ["Work experience", "Assistant Manager, Sunrise Hotel", "2019 – present"],
+        ["Work experience", "Front Desk Clerk, City Inn", "2016 – 2019"],
+        ["Skills", "Fluent in Spanish and French", "—"],
+        ["Skills", "Hotel reservation software certificate", "2020"],
+      ],
+    },
+    questions: [
+      q(4, 0, { id: "p4-e-1", qNo: 8, prompt: "Where did he get his master's degree, and when did he finish it?", sample: "He got his master's degree in hotel management from Lakeview University in 2016.", tip: "학력은 got ... from ... in ...으로 이어요." }),
+      q(4, 1, { id: "p4-e-2", qNo: 9, prompt: "Our hotel has many guests from Mexico. Do you think he can communicate with them?", sample: "Yes, I think so. According to his résumé, he is fluent in Spanish and French.", tip: "조건을 표의 Skills와 연결하세요." }),
+      q(4, 2, { id: "p4-e-3", qNo: 10, repeat: true, prompt: "Could you tell me about his work experience in detail?", sample: "Sure. He has worked at two hotels. First, he worked as a front desk clerk at City Inn from 2016 to 2019. Since 2019, he has worked as an assistant manager at the Sunrise Hotel.", tip: "끝난 일은 worked, 지금도 하는 일은 has worked예요." }),
+    ],
+  },
+  {
+    id: "p4-f",
+    part: 4,
+    title: "면접 일정표",
+    readSec: PART_SPECS[4].readSec,
+    context: {
+      kind: "schedule",
+      intro: "Hi, this is Marcus. I have to interview some people tomorrow, but I left the schedule at the office. Could you check it for me?",
+      title: "Interview Schedule — Greenleaf Foods",
+      subtitle: "Wednesday, May 6 · Meeting Room 4",
+      columns: ["Time", "Applicant", "Position", "Experience"],
+      rows: [
+        ["9:30 a.m.", "Amy Chen", "Accountant", "3 years"],
+        ["10:15 a.m.", "Robert Diaz", "Sales Manager", "8 years"],
+        ["11:00 a.m.", "Julia Stone — CANCELED", "Accountant", "5 years"],
+        ["1:30 p.m.", "Kevin Park", "Web Designer", "2 years"],
+        ["2:15 p.m.", "Laura Hill", "Sales Manager", "6 years"],
+      ],
+    },
+    questions: [
+      q(4, 0, { id: "p4-f-1", qNo: 8, prompt: "What time is the first interview, and who will I meet?", sample: "The first interview is at 9:30 a.m., and you will meet Amy Chen. She is applying for the accountant position.", tip: "시간과 이름, 지원한 자리까지 말하면 15초가 차요." }),
+      q(4, 1, { id: "p4-f-2", qNo: 9, prompt: "I remember that I have three interviews in the morning. Is that correct?", sample: "Actually, you have only two interviews in the morning. The 11 o'clock interview with Julia Stone has been canceled.", tip: "개수를 고쳐 주고 이유가 되는 줄을 말하세요." }),
+      q(4, 2, { id: "p4-f-3", qNo: 10, repeat: true, prompt: "Could you give me all the details about the people applying for the sales manager position?", sample: "Sure. There are two applicants for the sales manager position. The first one is Robert Diaz. His interview is at 10:15 a.m., and he has eight years of experience. The other one is Laura Hill. You will meet her at 2:15 p.m., and she has six years of experience.", tip: "The first one is, The other one is로 두 사람을 나누세요." }),
+    ],
+  },
+  {
+    id: "p4-g",
+    part: 4,
+    title: "도서 축제 일정",
+    readSec: PART_SPECS[4].readSec,
+    context: {
+      kind: "schedule",
+      intro: "Hello, I'd like to take my children to the book festival this weekend. Can I ask you a few questions about it?",
+      title: "Riverside Book Festival",
+      subtitle: "Saturday, October 10 · Central Park · Free entry",
+      columns: ["Time", "Event", "Place", "Note"],
+      rows: [
+        ["10:00 a.m.", "Opening Concert", "Main Stage", "All ages"],
+        ["11:00 a.m.", "Picture Book Reading", "Kids' Tent", "Ages 4–7"],
+        ["12:30 p.m.", "Meet the Author: Helen Ward", "Main Stage", "All ages"],
+        ["2:00 p.m.", "Make Your Own Book", "Kids' Tent", "Ages 6–12, $5 for materials"],
+        ["3:30 p.m.", "Used Book Market", "East Gate", "Cash only"],
+      ],
+    },
+    questions: [
+      q(4, 0, { id: "p4-g-1", qNo: 8, prompt: "What is the date of the festival, and where does it take place?", sample: "The festival is on Saturday, October 10th, and it takes place in Central Park.", tip: "날짜는 서수 tenth로 읽으세요." }),
+      q(4, 1, { id: "p4-g-2", qNo: 9, prompt: "I'd like to buy some used books with my credit card. Will that be okay?", sample: "I'm sorry, but the used book market accepts cash only. It starts at 3:30 p.m. at the East Gate, so please bring some cash.", tip: "안 된다고 먼저 말하고 해결 방법을 붙이세요." }),
+      q(4, 2, { id: "p4-g-3", qNo: 10, repeat: true, prompt: "My children are six years old. Could you tell me about the events in the Kids' Tent?", sample: "Of course. There are two events in the Kids' Tent, and your children can join both of them. First, there is a picture book reading at 11 a.m. for ages four to seven. After that, they can make their own books at 2 p.m. It costs five dollars for materials.", tip: "장소와 나이, 조건이 두 개예요. 둘 다 맞는지 확인하세요." }),
+    ],
+  },
+  {
+    id: "p5-g",
+    part: 5,
+    title: "유연 근무제",
+    context: { kind: "none" },
+    questions: [
+      q(5, 0, { id: "p5-g-1", qNo: 11, prompt: "Do you agree or disagree with the following statement? Employees should be allowed to choose their own working hours. Give specific reasons and examples to support your opinion.", sample: "I agree that employees should be allowed to choose their own working hours for two reasons. First of all, everyone has a different time when they can focus best. This means they can finish more work in less time. Also, it helps people balance work and family. For example, my older sister has a young son, and she used to feel stressed every morning. After her company let her start at ten, she was able to take him to school and arrive at work in a good mood. Her work also got better. For these reasons, I agree with the statement.", tip: "가족의 변화를 before와 after로 보여 주면 예시가 길고 분명해져요." }),
+    ],
+  },
+  {
+    id: "p5-h",
+    part: 5,
+    title: "학교에서 배우는 돈 관리",
+    context: { kind: "none" },
+    questions: [
+      q(5, 0, { id: "p5-h-1", qNo: 11, prompt: "Do you agree or disagree with the following statement? High schools should teach students how to manage money. Give specific reasons and examples to support your opinion.", sample: "I agree that high schools should teach students how to manage money. First of all, students will need this skill soon after they graduate. If they learn it early, they can avoid serious problems later. On top of that, many parents are too busy to teach it at home. For example, when I got my first job, I didn't know how to make a budget, so I spent almost all of my salary on clothes and food. It took me a year to start saving money. If I had learned about it at school, I would have saved much more. That's why I agree with this idea.", tip: "If I had learned ..., I would have ...는 후회를 말하는 문장이에요. 어려우면 I wish I had learned it earlier로 바꾸세요." }),
+    ],
+  },
+  {
+    id: "p5-i",
+    part: 5,
+    title: "팀 작업 vs 혼자 작업",
+    context: { kind: "none" },
+    questions: [
+      q(5, 0, { id: "p5-i-1", qNo: 11, prompt: "Some people prefer to work in a team, while others prefer to work alone. Which do you prefer and why? Give specific reasons and examples to support your opinion.", sample: "I prefer to work in a team rather than alone. The main reason is that people can share different ideas. As a result, they can find better solutions. Also, working with others makes difficult tasks less stressful. For example, when I was in college, I had to prepare a big presentation. I was good at design, but I was afraid of speaking in public. One of my teammates was a great speaker, so we divided the work, and we got the best grade in the class. If I had done it alone, it would have been much harder. For these reasons, I prefer working in a team.", tip: "서로의 부족한 점을 채운 이야기는 팀 주제에 두루 쓸 수 있어요." }),
+    ],
+  },
+  {
+    id: "p5-j",
+    part: 5,
+    title: "작은 도시에 사는 장점",
+    context: { kind: "none" },
+    questions: [
+      q(5, 0, { id: "p5-j-1", qNo: 11, prompt: "What are the advantages of living in a small town? Give specific reasons and examples to support your opinion.", sample: "There are several advantages of living in a small town. First of all, housing costs much less than in a big city. This means people can live in a larger home and save money. Another advantage is that small towns are quiet and have less traffic, so people feel more relaxed. For example, my uncle moved from Seoul to a small town near the sea two years ago. He used to spend two hours a day driving to work, but now he walks to his office in ten minutes. He looks much healthier and happier than before. For these reasons, I think a small town is a great place to live.", tip: "장점만 물었으니 단점은 말하지 마세요. Another advantage is that으로 두 번째를 열어요." }),
+    ],
+  },
+  {
+    id: "p5-k",
+    part: 5,
+    title: "면접에서 중요한 것",
+    context: { kind: "none" },
+    questions: [
+      q(5, 0, { id: "p5-k-1", qNo: 11, prompt: "Which of the following is the most important when hiring a new employee: work experience, a positive attitude, or a university degree? Give specific reasons and examples to support your opinion.", sample: "I think a positive attitude is the most important when hiring a new employee. First, skills can be taught, but it is hard to change someone's attitude. If a person wants to learn, they will improve quickly. Second, a positive person makes the whole team work better. For example, a new coworker joined my team last year. She had no experience in our field, but she always asked questions and thanked people for their help. After three months, she knew our work very well, and everyone enjoyed working with her. That's why I believe attitude matters more than experience or a degree.", tip: "마지막 문장에서 나머지 두 선택지를 한 번 언급하면 비교가 마무리돼요." }),
+    ],
+  },
+  {
+    id: "p5-l",
+    part: 5,
+    title: "종이책 vs 전자책",
+    context: { kind: "none" },
+    questions: [
+      q(5, 0, { id: "p5-l-1", qNo: 11, prompt: "Do you prefer to read paper books or e-books? Give specific reasons and examples to support your opinion.", sample: "I prefer to read e-books for two reasons. First of all, they are easy to carry. I can keep hundreds of books on one small device, so I can read anywhere. On top of that, e-books are usually cheaper than paper books. For example, I used to carry two heavy books in my bag every day, and my shoulders often hurt. Last winter, I bought an e-book reader. Since then, I have read more than twenty books on the subway, and I have saved a lot of space at home. For these reasons, e-books are a better choice for me.", tip: "Since then, I have ...는 어떤 일이 있은 뒤 지금까지의 변화를 말할 때 좋아요." }),
+    ],
+  },
+];
+
+export const QUESTION_SETS: QuestionSet[] = [...BASE_SETS, ...EXTRA_SETS, ...MORE_SETS].sort((a, b) => a.part - b.part);
 
 export const SETS_BY_PART = (part: PartNo) => QUESTION_SETS.filter((s) => s.part === part);
 export const findSet = (id: string) => QUESTION_SETS.find((s) => s.id === id);

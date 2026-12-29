@@ -3,13 +3,10 @@
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import { useEffect, type ReactNode } from "react";
 
-export function PageHeader({ eyebrow, title, children }: { eyebrow: string; title: ReactNode; children?: ReactNode }) {
+export function PageHeader({ title, children }: { title: ReactNode; children?: ReactNode }) {
   return (
     <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h1 className="mt-1.5 text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2rem]">{title}</h1>
-      </div>
+      <h1 className="text-[2.1rem] sm:text-[2.6rem]">{title}</h1>
       {children && <div className="flex flex-wrap gap-2">{children}</div>}
     </header>
   );
@@ -21,7 +18,7 @@ export function Page({ children, wide = false }: { children: ReactNode; wide?: b
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.22, ease: "easeOut" }}
-      className={`mx-auto w-full px-4 pt-6 sm:px-8 sm:pt-10 ${wide ? "max-w-6xl" : "max-w-5xl"}`}
+      className={`mx-auto w-full px-4 pt-6 sm:px-8 sm:pt-10 ${wide ? "max-w-[1180px]" : "max-w-5xl"}`}
     >
       {children}
     </motion.div>

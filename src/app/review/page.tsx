@@ -5,11 +5,14 @@ import { useState } from "react";
 import { findQuestion } from "@/content/questions";
 import { AudioPlayer } from "@/components/AudioPlayer";
 import { Icon } from "@/components/Icon";
+import { DrillPanel, type DrillItem } from "@/components/learn/DrillPanel";
 import { Trainer } from "@/components/trainer/Trainer";
 import { Empty, Page, PageHeader } from "@/components/ui";
+import { PARAGRAPHS } from "@/content/lessons";
 import { useData } from "@/lib/data/store";
 import { addDays, formatKDate, today } from "@/lib/date";
 import { weakAttempts, weakSentences } from "@/lib/insights";
+import { drillKey } from "@/lib/learn";
 import { newSession } from "@/lib/session";
 import type { Attempt } from "@/lib/types";
 
@@ -35,7 +38,7 @@ export default function ReviewPage() {
 
   return (
     <Page>
-      <PageHeader eyebrow="Review" title={"복습"} />
+      <PageHeader title={"복습"} />
 
       <div className="mt-8 grid gap-5 lg:grid-cols-2">
         {/* Failed sentences */}
@@ -75,7 +78,7 @@ export default function ReviewPage() {
               return (
                 <div key={d} className="flex flex-1 flex-col items-center gap-1.5">
                   <span className="num text-xs font-bold">{n || ""}</span>
-                  <span className="w-full rounded-xl bg-glacier-300" style={{ height: `${Math.max(6, (n / max) * 72)}px`, boxShadow: "inset 2px 2px 3px rgba(255,255,255,.6), inset -2px -2px 4px rgba(76,111,147,.25)" }} />
+                  <span className="w-full rounded-xl bg-main/35" style={{ height: `${Math.max(6, (n / max) * 72)}px` }} />
                   <span className="num text-[0.65rem] text-ink-muted">{d.slice(8)}일</span>
                 </div>
               );
@@ -86,6 +89,8 @@ export default function ReviewPage() {
           </button>
         </section>
       </div>
+
+      <StuckDrills stuck={data.settings.learnDrills?.stuck ?? []} />
 
       {/* Questions to retry */}
       <section className="mt-10" aria-labelledby="wq-h">
@@ -114,11 +119,27 @@ export default function ReviewPage() {
           </ul>
         ) : (
           <div className="mt-4">
-            <Empty title="아직 녹음이 없어요">Speaking Studio에서 답변하면 녹음이 자동 저장돼요.</Empty>
+            <Empty title="아직 녹음이 없어요">실전에서 답변하면 녹음이 자동 저장돼요.</Empty>
           </div>
         )}
       </section>
     </Page>
+  );
+}
+
+/** Drills marked 막혔어요 in 배우기. The list is fixed on arrival so cards don't shift while practising. */
+function StuckDrills({ stuck }: { stuck: string[] }) {
+  const [items] = useState<DrillItem[]>(() =>
+    PARAGRAPHS.flatMap((p) => p.drills.map((drill, i) => ({ key: drillKey(p.id, i), drill }))).filter((x) => stuck.includes(x.key)),
+  );
+  return (
+    <section className="mt-10" aria-labelledby="sd-h">
+      <h2 id="sd-h" className="text-xl">막혔던 말하기 연습</h2>
+      <p className="mt-1 text-sm text-ink-muted">배우기에서 ‘막혔어요’를 누른 연습이에요. ‘말했어요’를 누르면 목록에서 빠져요.</p>
+      <div className="mt-4 max-w-xl">
+        {items.length ? <DrillPanel title={`막혔던 연습 ${items.length}개`} items={items} /> : <Empty title="막힌 연습이 없어요">배우기에서 말하다 막힌 연습이 여기에 모여요.</Empty>}
+      </div>
+    </section>
   );
 }
 

@@ -44,7 +44,7 @@ export function BulkImport({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-graphite-900/45 p-3 backdrop-blur-[3px] sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+    <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 p-3 sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
       <motion.div role="dialog" aria-modal="true" aria-label="여러 문장 붙여넣기" className="clay max-h-[92dvh] w-full max-w-2xl overflow-y-auto p-6 sm:p-7" initial={{ y: 30 }} animate={{ y: 0 }} exit={{ y: 30 }} onClick={(e) => e.stopPropagation()}>
         <p className="text-xl font-bold">내 문장 한 번에 등록</p>
         <p className="mt-1 text-sm text-ink-muted">

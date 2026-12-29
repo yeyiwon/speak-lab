@@ -70,7 +70,7 @@ export function AudioPlayer({ audioId, blob, label = "내 녹음" }: { audioId?:
             const a = ref.current;
             if (a && dur) a.currentTime = (Number(e.target.value) / 1000) * dur;
           }}
-          className="mt-1 w-full accent-[#4c6f93]"
+          className="mt-1 w-full accent-main"
         />
       </div>
       {url && (

@@ -64,9 +64,9 @@ export default function SettingsPage() {
 
   return (
     <Page>
-      <PageHeader eyebrow="Settings" title="설정" />
+      <PageHeader title="설정" />
       {msg && (
-        <p role="status" className="clay-graphite fixed inset-x-4 bottom-28 z-50 mx-auto max-w-sm p-4 text-center text-sm font-bold md:bottom-8">
+        <p role="status" className="clay-tint fixed inset-x-4 bottom-28 z-50 mx-auto max-w-sm p-4 text-center text-sm font-bold md:bottom-8">
           {msg}
         </p>
       )}
@@ -77,7 +77,7 @@ export default function SettingsPage() {
           <p className="mt-4 text-sm font-semibold">목표 레벨</p>
           <div className="mt-2 grid grid-cols-5 gap-2">
             {LEVELS.map((l) => (
-              <button key={l.level} type="button" aria-pressed={s.targetLevel === l.level} onClick={() => set({ targetLevel: l.level })} className={`btn !min-h-[56px] flex-col !gap-0 !rounded-2xl !px-1 ${s.targetLevel === l.level ? "!bg-graphite-900 !text-glacier-50" : ""}`}>
+              <button key={l.level} type="button" aria-pressed={s.targetLevel === l.level} onClick={() => set({ targetLevel: l.level })} className={`btn !min-h-[56px] flex-col !gap-0 !rounded-2xl !px-1 ${s.targetLevel === l.level ? "!bg-main !text-white" : ""}`}>
                 <span className="font-bold">Lv{l.level}</span>
                 <span className="num text-[0.6rem] opacity-70">{l.range}</span>
               </button>
@@ -91,16 +91,16 @@ export default function SettingsPage() {
           </div>
           <label className="mt-5 block">
             <span className="text-sm font-semibold">
-              하루 학습 가능 시간 <span className="num text-glacier-600">{s.dailyMinutes}분</span>
+              하루 학습 가능 시간 <span className="num text-main">{s.dailyMinutes}분</span>
             </span>
-            <input type="range" min={10} max={90} step={5} value={s.dailyMinutes} onChange={(e) => set({ dailyMinutes: Number(e.target.value) })} className="mt-3 w-full accent-[#1c1d1f]" />
+            <input type="range" min={10} max={90} step={5} value={s.dailyMinutes} onChange={(e) => set({ dailyMinutes: Number(e.target.value) })} className="mt-3 w-full accent-main" />
           </label>
           <p className="mt-5 text-sm font-semibold">집중 훈련 파트</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {PARTS.map((p) => {
               const on = s.focusParts.includes(p);
               return (
-                <button key={p} type="button" aria-pressed={on} onClick={() => set({ focusParts: on ? s.focusParts.filter((x) => x !== p) : [...s.focusParts, p] })} className={`btn !min-h-[40px] !text-sm ${on ? "!bg-graphite-900 !text-glacier-50" : ""}`}>
+                <button key={p} type="button" aria-pressed={on} onClick={() => set({ focusParts: on ? s.focusParts.filter((x) => x !== p) : [...s.focusParts, p] })} className={`btn !min-h-[40px] !text-sm ${on ? "!bg-main !text-white" : ""}`}>
                   Part {p} <span className="text-xs opacity-70">{PART_SPECS[p].nameKo}</span>
                 </button>
               );
@@ -141,7 +141,7 @@ export default function SettingsPage() {
                 {!storage.persisted && navigator.storage?.persist && (
                   <button
                     type="button"
-                    className="ml-2 font-bold text-glacier-700 underline underline-offset-2"
+                    className="ml-2 font-bold text-main underline underline-offset-2"
                     onClick={async () => {
                       const ok = await navigator.storage.persist();
                       flash(ok ? "영구 저장이 허용됐어요." : "브라우저가 영구 저장 요청을 거절했어요.");
@@ -160,7 +160,7 @@ export default function SettingsPage() {
               JSON 내보내기
             </button>
             <label className="flex items-center gap-2 text-sm font-bold">
-              <input type="checkbox" checked={withAudio} onChange={(e) => setWithAudio(e.target.checked)} className="h-4 w-4 accent-[#1c1d1f]" />
+              <input type="checkbox" checked={withAudio} onChange={(e) => setWithAudio(e.target.checked)} className="h-4 w-4 accent-main" />
               녹음 포함 (용량 큼)
             </label>
             <button type="button" className="btn" onClick={() => fileRef.current?.click()}>
@@ -179,7 +179,7 @@ export default function SettingsPage() {
             />
           </div>
 
-          <div className="mt-8 border-t border-glacier-300/50 pt-6">
+          <div className="mt-8 border-t border-line pt-6">
             <p className="font-bold text-rec">모든 학습 데이터 삭제</p>
             <p className="mt-1 text-sm text-ink-muted">문장, 자료 메모, 답변 기록, 녹음, 설정이 모두 영구 삭제됩니다. 되돌릴 수 없어요. 확인을 위해 ‘삭제’를 입력하세요.</p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -211,8 +211,8 @@ function Toggle({ label, desc, on, set }: { label: string; desc: string; on: boo
           <span className="block font-semibold">{label}</span>
           <span className="text-xs text-ink-muted">{desc}</span>
         </span>
-        <span className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${on ? "bg-graphite-900" : "bg-sunk"}`} style={{ boxShadow: "inset 3px 3px 6px rgba(0,0,0,.18), inset -2px -2px 4px rgba(255,255,255,.6)" }}>
-          <span className={`absolute top-1 h-6 w-6 rounded-full bg-glacier-50 shadow-md transition-all ${on ? "left-7" : "left-1"}`} />
+        <span className={`relative h-8 w-14 shrink-0 rounded-full transition-colors ${on ? "bg-main" : "bg-dash"}`}>
+          <span className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow-md transition-all ${on ? "left-7" : "left-1"}`} />
         </span>
       </button>
     </li>

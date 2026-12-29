@@ -183,13 +183,13 @@ export function Trainer({ session: initial, persist, onExit, onRestart }: { sess
                         ),
                       )}
                     </p>
-                    {checked && <p className={`mt-5 text-sm font-semibold ${allRight ? "text-ok" : "text-glacier-700"}`}>{allRight ? "정답" : `정답: ${current.en}`}</p>}
+                    {checked && <p className={`mt-5 text-sm font-semibold ${allRight ? "text-ok" : "text-main"}`}>{allRight ? "정답" : `정답: ${current.en}`}</p>}
                   </div>
                 ) : (
-                  <div className="clay-graphite flex min-h-[220px] flex-col justify-center p-7 sm:p-9">
+                  <div className="clay-tint flex min-h-[220px] flex-col justify-center p-7 sm:p-9">
                     {s.display === "ko" && <p className="text-[1.35rem] font-semibold leading-snug">{current.ko}</p>}
-                    {revealed && <p className={`font-semibold leading-snug ${s.display === "ko" ? "mt-4 text-lg text-lime" : "text-[1.45rem] sm:text-[1.7rem]"}`}>{current.en}</p>}
-                    {s.display === "both" && <p className="mt-4 text-[0.98rem] text-glacier-300">{current.ko}</p>}
+                    {revealed && <p className={`font-semibold leading-snug ${s.display === "ko" ? "mt-4 text-lg text-main" : "text-[1.45rem] sm:text-[1.7rem]"}`}>{current.en}</p>}
+                    {s.display === "both" && <p className="mt-4 text-[0.98rem] text-ink-muted">{current.ko}</p>}
                   </div>
                 )}
               </motion.div>
@@ -198,7 +198,7 @@ export function Trainer({ session: initial, persist, onExit, onRestart }: { sess
             <div className="mt-6 flex flex-col gap-3">
               {s.display !== "cloze" && (
                 <div className="flex items-center gap-3">
-                  <button type="button" className="btn btn-glacier !min-h-[48px] flex-1" disabled={!revealed} onClick={() => speak(current.en)}>
+                  <button type="button" className="btn btn-tint !min-h-[48px] flex-1" disabled={!revealed} onClick={() => speak(current.en)}>
                     <Icon name="speaker" size={18} /> 원어민 발음 듣기
                   </button>
                   <button
@@ -213,7 +213,7 @@ export function Trainer({ session: initial, persist, onExit, onRestart }: { sess
                         /* keep in memory */
                       }
                     }}
-                    className={`btn !min-h-[48px] !px-4 !text-sm ${autoPlay ? "!bg-graphite-900 !text-lime" : ""}`}
+                    className={`btn !min-h-[48px] !px-4 !text-sm ${autoPlay ? "!bg-main !text-white" : ""}`}
                   >
                     자동 재생 {autoPlay ? "ON" : "OFF"}
                   </button>

@@ -1,13 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { Select } from "@/components/Select";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CHANNEL_URL, FREE_MATERIALS_NOTE, OFFICIAL_SITE, youtubeId } from "@/content/materials";
-import { GUIDE } from "@/content/guide";
-import { PART_SPECS } from "@/content/exam";
 import { Icon } from "@/components/Icon";
 import { SentenceEditor } from "@/components/trainer/SentenceEditor";
 import { Empty, Page, PageHeader, SourceTag } from "@/components/ui";
@@ -31,7 +28,7 @@ function Library() {
   const [filter, setFilter] = useState<Filter>("any");
   const [viewer, setViewer] = useState<{ id: string; start: number } | null>(() => {
     const id = params.get("open");
-    return id ? { id, start: 0 } : null;
+    return id ? { id, start: Number(params.get("t")) || 0 } : null;
   });
   const [adding, setAdding] = useState(false);
 
@@ -45,37 +42,35 @@ function Library() {
 
   return (
     <Page>
-      <PageHeader eyebrow="Library" title={"자료"}>
+      <PageHeader title="강의">
         <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
-          <Icon name="plus" size={18} /> 자료 등록
+          <Icon name="plus" size={18} /> 강의 등록
         </button>
       </PageHeader>
 
       <div className="clay-sunk mt-6 p-4 text-sm leading-relaxed text-ink-muted">
         <strong className="text-ink">공개 강의</strong>는 시계토끼제니쌤 YouTube 채널에 공개된 영상을 링크·임베드로만 연결합니다 (제목·채널을 2026-11-23에 확인).
         교재·PDF·유료 강의는 포함하지 않으며, SPEAK LAB은 시계토끼와 제휴되지 않은 개인 학습 도구입니다.{" "}
-        <a className="font-bold text-glacier-700 underline underline-offset-2" href={CHANNEL_URL} target="_blank" rel="noreferrer">
+        <a className="font-bold text-main underline underline-offset-2" href={CHANNEL_URL} target="_blank" rel="noreferrer">
           채널 바로가기
         </a>{" "}
         ·{" "}
-        <a className="font-bold text-glacier-700 underline underline-offset-2" href={OFFICIAL_SITE} target="_blank" rel="noreferrer">
+        <a className="font-bold text-main underline underline-offset-2" href={OFFICIAL_SITE} target="_blank" rel="noreferrer">
           공식 학습 홈페이지
         </a>
       </div>
       <p className="mt-2 px-1 text-xs text-ink-muted">{FREE_MATERIALS_NOTE}</p>
 
-      <Guide onJump={(t) => setViewer({ id: "yt-ZjD5JSezau8", start: t })} />
-
       <h2 className="mt-12 text-xl font-bold">강의 목록</h2>
       <div className="mt-3 flex items-center justify-between gap-3">
-        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-2 pt-1" role="tablist" aria-label="자료 분류">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-2 pt-1" role="tablist" aria-label="강의 분류">
           {(["any", ...PARTS, "all", "bookmarked"] as Filter[]).map((f) => (
             <button
               key={String(f)}
               role="tab"
               aria-selected={filter === f}
               onClick={() => setFilter(f)}
-              className={`btn shrink-0 !min-h-[38px] !text-sm ${filter === f ? "!bg-graphite-900 !text-glacier-50" : ""}`}
+              className={`btn shrink-0 !min-h-[38px] !text-sm ${filter === f ? "!bg-main !text-white" : ""}`}
             >
               {f === "any" ? "전체" : f === "all" ? "전 파트" : f === "bookmarked" ? "북마크" : `Part ${f}`}
             </button>
@@ -89,7 +84,7 @@ function Library() {
       {/* Fixed minimum height: switching to a short filter must not yank the page upward. */}
       <div className="mt-4 min-h-[560px]">
         {materials.length === 0 ? (
-          <Empty title="이 분류에 자료가 없어요">자료 등록으로 직접 공부하는 강의 링크를 추가할 수 있어요.</Empty>
+          <Empty title="이 분류에 강의가 없어요">강의 등록으로 직접 공부하는 강의 링크를 추가할 수 있어요.</Empty>
         ) : (
           <ul className="panel grid grid-cols-[minmax(0,1fr)]">
             {materials.map((m) => (
@@ -113,7 +108,7 @@ function MaterialRow({ m, onOpen }: { m: Material; onOpen: () => void }) {
     <li>
       <button type="button" onClick={onOpen} className="row-hover group flex w-full items-center gap-4 px-5 py-4 text-left sm:px-6">
         <span
-          className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${m.done ? "bg-graphite-900 text-lime" : "bg-glacier-100 text-glacier-600"}`}
+          className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${m.done ? "bg-main text-white" : "bg-soft text-main"}`}
           aria-label={m.done ? "공부 완료" : "아직 안 봄"}
         >
           <Icon name={m.done ? "check" : "play"} size={m.done ? 16 : 13} />
@@ -158,7 +153,7 @@ function LectureSheet({ m, start: initialStart, onClose }: { m: Material; start:
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-graphite-900/45 backdrop-blur-[3px] sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 sm:items-center sm:p-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -198,7 +193,7 @@ function LectureSheet({ m, start: initialStart, onClose }: { m: Material; start:
             {vid ? (
               <iframe
                 key={start}
-                className="aspect-video w-full rounded-2xl bg-graphite-900"
+                className="aspect-video w-full rounded-2xl bg-ink"
                 src={`https://www.youtube-nocookie.com/embed/${vid}${start ? `?start=${start}&autoplay=1` : ""}`}
                 title={m.title}
                 loading="lazy"
@@ -219,7 +214,7 @@ function LectureSheet({ m, start: initialStart, onClose }: { m: Material; start:
                       aria-pressed={start === c.t}
                       onClick={() => setStart(c.t)}
                       className={`flex flex-col items-center rounded-xl py-2 text-xs transition-colors ${
-                        start === c.t ? "bg-graphite-900 text-glacier-50" : "bg-glacier-100 text-ink hover:bg-glacier-200"
+                        start === c.t ? "bg-main text-white" : "bg-soft text-ink hover:bg-tint"
                       }`}
                     >
                       <span className="font-semibold">{c.label}</span>
@@ -253,7 +248,7 @@ function LectureSheet({ m, start: initialStart, onClose }: { m: Material; start:
                   type="button"
                   className="btn btn-ghost !min-h-[42px] !text-sm text-rec"
                   onClick={() => {
-                    if (confirm("이 자료를 삭제할까요? 연결된 문장은 남습니다.")) {
+                    if (confirm("이 강의를 삭제할까요? 연결된 문장은 남습니다.")) {
                       actions.removeMaterial(m.id);
                       onClose();
                     }
@@ -286,7 +281,7 @@ function LectureSheet({ m, start: initialStart, onClose }: { m: Material; start:
               {linked.length ? (
                 <ul className="mt-2 grid gap-2">
                   {linked.map((s) => (
-                    <li key={s.id} className="rounded-xl bg-glacier-100/70 px-3.5 py-2.5 text-sm">
+                    <li key={s.id} className="rounded-xl bg-soft px-3.5 py-2.5 text-sm">
                       <p className="font-semibold">{s.en}</p>
                       <p className="text-xs text-ink-muted">{s.ko}</p>
                     </li>
@@ -328,11 +323,11 @@ function AddMaterial({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-graphite-900/45 p-3 backdrop-blur-[3px] sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+    <motion.div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 p-3 sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
       <motion.form
         role="dialog"
         aria-modal="true"
-        aria-label="자료 등록"
+        aria-label="강의 등록"
         className="clay w-full max-w-lg p-6 sm:p-7"
         initial={{ y: 30 }}
         animate={{ y: 0 }}
@@ -343,7 +338,7 @@ function AddMaterial({ onClose }: { onClose: () => void }) {
           save();
         }}
       >
-        <p className="text-xl font-bold">자료 직접 등록</p>
+        <p className="text-xl font-bold">강의 직접 등록</p>
         <p className="mt-1 text-xs text-ink-muted">공개 링크만 등록하세요. ‘내가 등록’ 표시로 공개 강의와 구분됩니다.</p>
         <label className="mt-5 block">
           <span className="text-sm font-semibold">제목</span>
@@ -374,62 +369,5 @@ function AddMaterial({ onClose }: { onClose: () => void }) {
         </div>
       </motion.form>
     </motion.div>
-  );
-}
-
-function Guide({ onJump }: { onJump: (t: number) => void }) {
-  const { data } = useData();
-  const [part, setPart] = useState<PartNo>(1);
-  const g = GUIDE.find((x) => x.part === part)!;
-  return (
-    <section className="mt-10" aria-labelledby="guide-h">
-      <div className="flex flex-wrap items-end justify-between gap-2">
-        <h2 id="guide-h" className="text-xl font-bold">파트별 답변 구조</h2>
-        <span className="text-xs text-ink-muted">SPEAK LAB이 정리한 일반적인 답변 틀 · 강의 내용 복제 아님</span>
-      </div>
-      <div className="mt-4 grid gap-5 lg:grid-cols-[200px_1fr]">
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 lg:flex-col" role="tablist" aria-label="파트">
-          {PARTS.map((p) => (
-            <button key={p} role="tab" aria-selected={part === p} onClick={() => setPart(p)} className={`btn shrink-0 !justify-start !rounded-2xl !text-sm ${part === p ? "!bg-graphite-900 !text-glacier-50" : ""}`}>
-              Part {p} <span className="text-xs font-semibold opacity-70">{PART_SPECS[p].nameKo}</span>
-            </button>
-          ))}
-        </div>
-        <motion.div key={part} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="clay p-6 sm:p-7">
-          <p className="text-lg font-bold leading-snug">{g.goal}</p>
-          <ol className="mt-5 grid gap-3">
-            {g.steps.map((s, i) => (
-              <li key={s.label} className="flex gap-3">
-                <span className="num grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-glacier-200 text-xs font-bold">{i + 1}</span>
-                <span>
-                  <span className="block font-semibold">{s.label}</span>
-                  <span className="text-sm text-ink-muted">{s.detail}</span>
-                  {s.example && <span className="mt-1 block font-mono text-[0.82rem] text-glacier-700">{s.example}</span>}
-                </span>
-              </li>
-            ))}
-          </ol>
-          <p className="clay-sunk mt-5 p-3.5 text-sm"><strong>시간 배분 · </strong>{g.timing}</p>
-          <ul className="mt-3 grid gap-1 text-sm text-ink-muted">
-            {g.pitfalls.map((x) => (
-              <li key={x}>✕ {x}</li>
-            ))}
-          </ul>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {(() => {
-              const c = data?.materials.find((m) => m.id === "yt-ZjD5JSezau8")?.chapters?.find((x) => x.part === part);
-              return c ? (
-                <button type="button" className="btn !min-h-[40px] !text-sm" onClick={() => onJump(c.t)}>
-                  <Icon name="play" size={14} /> 강의에서 Part {part} 구간 보기
-                </button>
-              ) : null;
-            })()}
-            <Link href={`/studio?part=${part}`} className="btn btn-primary !min-h-[40px] !text-sm">
-              Part {part} 바로 연습
-            </Link>
-          </div>
-        </motion.div>
-      </div>
-    </section>
   );
 }

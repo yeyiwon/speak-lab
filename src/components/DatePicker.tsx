@@ -8,7 +8,7 @@ import { Icon } from "./Icon";
 const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
 
 /**
- * Exam-date picker: clay trigger + liquid-glass calendar popover.
+ * Exam-date picker: trigger button + calendar popover.
  * Keyboard: arrows move by day/week, PageUp/PageDown by month, Enter selects, Esc closes.
  */
 export function DatePicker({
@@ -97,7 +97,7 @@ export function DatePicker({
       >
         <span className={value ? "font-semibold" : "text-ink-muted"}>{display}</span>
         <span className="flex items-center gap-2">
-          {dday !== null && <span className="chip chip-lime num">{dday > 0 ? `D-${dday}` : dday === 0 ? "D-Day" : `D+${-dday}`}</span>}
+          {dday !== null && <span className="chip chip-ok num">{dday > 0 ? `D-${dday}` : dday === 0 ? "D-Day" : `D+${-dday}`}</span>}
           <Icon name="calendar" size={17} className="text-ink-muted" />
         </span>
       </button>
@@ -148,10 +148,10 @@ export function DatePicker({
                     onClick={() => pick(d)}
                     className={`num relative mx-auto grid h-10 w-10 place-items-center rounded-full text-sm transition ${
                       d === value
-                        ? "bg-graphite-900 font-semibold text-lime"
+                        ? "bg-main font-semibold text-white"
                         : d === t
-                          ? "font-semibold ring-[1.5px] ring-inset ring-glacier-600"
-                          : "hover:bg-glacier-200/60"
+                          ? "font-semibold ring-[1.5px] ring-inset ring-main"
+                          : "hover:bg-tint"
                     } ${disabled(d) ? "opacity-25" : ""} ${i % 7 === 0 && d !== value ? "text-rec/90" : ""}`}
                   >
                     {Number(d.slice(8))}
@@ -162,7 +162,7 @@ export function DatePicker({
               )}
             </div>
 
-            <div className="mt-3 flex flex-wrap gap-1.5 border-t border-glacier-300/50 pt-3">
+            <div className="mt-3 flex flex-wrap gap-1.5 border-t border-line pt-3">
               {[14, 28, 56].map((n) => (
                 <button key={n} type="button" className="chip !cursor-pointer !py-1.5 hover:!bg-white" onClick={() => pick(addDays(t, n))}>
                   +{n / 7}주

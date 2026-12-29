@@ -38,7 +38,7 @@ export function Select({
     <RS.Root value={toR(value)} onValueChange={(v) => onChange(fromR(v))}>
       <RS.Trigger
         aria-label={label}
-        className={`group inline-flex w-full items-center justify-between gap-2 rounded-xl border border-[rgba(28,29,31,0.12)] bg-white text-left font-medium text-ink outline-none transition-colors hover:border-[rgba(28,29,31,0.25)] focus-visible:border-graphite-900 data-[state=open]:border-graphite-900 ${
+        className={`group inline-flex w-full items-center justify-between gap-2 rounded-xl border border-dash bg-white text-left font-medium text-ink outline-none transition-colors hover:border-main focus-visible:border-graphite-900 data-[state=open]:border-graphite-900 ${
           size === "sm" ? "min-h-[38px] px-3 text-sm" : "min-h-[44px] px-3.5 text-[0.95rem]"
         } ${className}`}
       >
@@ -53,18 +53,18 @@ export function Select({
         <RS.Content
           position="popper"
           sideOffset={6}
-          className="z-[70] max-h-[min(360px,var(--radix-select-content-available-height))] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-2xl border border-[rgba(28,29,31,0.08)] bg-white p-1.5 shadow-[0_18px_40px_-12px_rgba(28,29,31,0.35)]"
+          className="z-[70] max-h-[min(360px,var(--radix-select-content-available-height))] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-2xl border border-line bg-white p-1.5 shadow-[0_18px_40px_-12px_rgba(28,29,31,0.35)]"
         >
           <RS.Viewport>
             {options.map((o) => (
               <RS.Item
                 key={o.value}
                 value={toR(o.value)}
-                className="relative flex cursor-pointer select-none items-center justify-between gap-3 rounded-xl py-2.5 pl-3 pr-9 text-sm text-ink outline-none data-[highlighted]:bg-glacier-100 data-[state=checked]:font-semibold"
+                className="relative flex cursor-pointer select-none items-center justify-between gap-3 rounded-xl py-2.5 pl-3 pr-9 text-sm text-ink outline-none data-[highlighted]:bg-soft data-[state=checked]:font-semibold"
               >
                 <RS.ItemText>{o.label}</RS.ItemText>
                 {o.hint && <span className="text-xs text-ink-muted">{o.hint}</span>}
-                <RS.ItemIndicator className="absolute right-3 text-graphite-900">
+                <RS.ItemIndicator className="absolute right-3 text-main">
                   <Icon name="check" size={15} />
                 </RS.ItemIndicator>
               </RS.Item>

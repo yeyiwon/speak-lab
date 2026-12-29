@@ -78,7 +78,7 @@ export default function ProgressPage() {
 
   return (
     <Page>
-      <PageHeader eyebrow="Progress" title={"기록"} />
+      <PageHeader title={"기록"} />
 
       <p className="clay-sunk mt-6 p-4 text-sm leading-relaxed text-ink-muted">
         <strong className="text-ink">측정값</strong>(학습 시간 · 문제 수 · 발화 감지 시간)과 <strong className="text-ink">자기 평가</strong>(내가 매긴 1–5)를 구분해 보여줍니다.
@@ -102,8 +102,8 @@ export default function ProgressPage() {
             <div key={d} className="group flex h-full flex-1 flex-col items-center justify-end gap-1.5">
               <span className="num text-[0.65rem] font-bold text-ink-muted opacity-0 transition group-hover:opacity-100">{sec ? `${Math.round(sec / 60)}m` : ""}</span>
               <motion.span
-                className={`w-full rounded-lg ${d === today() ? "bg-graphite-900" : "bg-glacier-400"}`}
-                style={{ boxShadow: "inset 2px 2px 3px rgba(255,255,255,.4), inset -2px -2px 4px rgba(0,0,0,.12)" }}
+                className={`w-full rounded-lg ${d === today() ? "bg-main" : "bg-main/35"}`}
+               
                 initial={{ height: 4 }}
                 animate={{ height: `${Math.max(3, (sec / maxDay) * 100)}%` }}
                 transition={{ delay: i * 0.025, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}

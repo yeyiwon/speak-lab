@@ -28,6 +28,10 @@ export interface Settings {
   drill?: import("./session").DrillConfig;
   /** Sentences the learner ticked for "선택한 문장만" practice. */
   pickedSentenceIds?: string[];
+  /** 배우기: last unit opened, whether 쉬운 설명 stays open, and drill results (keys: see lib/learn.ts). */
+  learnUnit?: string;
+  learnEasy?: boolean;
+  learnDrills?: import("./learn").LearnDrills;
   createdAt: number;
 }
 

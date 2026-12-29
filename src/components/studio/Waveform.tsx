@@ -12,8 +12,8 @@ export function Waveform({
   active,
   onFrame,
   height = 120,
-  color = "#cfe3f5",
-  idleColor = "#42464b",
+  color = "#2d62e0",
+  idleColor = "#c5cede",
 }: {
   analyser: RefObject<AnalyserNode | null>;
   active: boolean;

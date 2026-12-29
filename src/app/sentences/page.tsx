@@ -112,7 +112,7 @@ function Sentences() {
 
   return (
     <Page>
-      <PageHeader eyebrow="Sentences" title="문장">
+      <PageHeader title="문장">
         <button type="button" className="btn" onClick={() => setBulk(true)}>
           여러 문장 붙여넣기
         </button>
@@ -157,7 +157,7 @@ function Sentences() {
         </div>
         {cfg.order === "picked" && !picked.length && <p className="mt-3 text-sm text-ink-muted">아래 목록에서 연습할 문장을 체크하세요.</p>}
         {showSetup && (
-          <div className="mt-5 grid gap-4 border-t border-glacier-300/50 pt-5 sm:grid-cols-2">
+          <div className="mt-5 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
             <Field label="출제 방식">
               <Segment<DrillOrder> value={cfg.order} options={(Object.keys(ORDER_LABEL) as DrillOrder[]).map((k) => [k, ORDER_LABEL[k]])} onChange={(order) => setCfg({ order })} />
             </Field>
@@ -192,14 +192,14 @@ function Sentences() {
           <ul className="panel mt-4 grid grid-cols-[minmax(0,1fr)]">
             {listed.map((s) => (
               <li key={s.id} className="row-hover flex items-center gap-4 px-5 py-4 sm:px-6">
-                <input type="checkbox" className="h-5 w-5 shrink-0 accent-[#1c1d1f]" checked={picked.includes(s.id)} onChange={() => togglePick(s.id)} aria-label={`연습할 문장으로 선택: ${s.en}`} />
+                <input type="checkbox" className="h-5 w-5 shrink-0 accent-main" checked={picked.includes(s.id)} onChange={() => togglePick(s.id)} aria-label={`연습할 문장으로 선택: ${s.en}`} />
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold leading-snug">{s.en}</p>
                   <p className="mt-1 text-sm text-ink-muted">{s.ko}</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     <SourceTag origin={s.origin} />
                     <span className="chip">{s.part === "all" ? "공통" : `Part ${s.part}`}</span>
-                    <span className={`chip ${simpleStatus(s) === "known" ? "chip-lime" : ""}`}>{SIMPLE_LABEL[simpleStatus(s)]}</span>
+                    <span className={`chip ${simpleStatus(s) === "known" ? "chip-ok" : ""}`}>{SIMPLE_LABEL[simpleStatus(s)]}</span>
                     {s.status !== "new" && <span className="chip num">{s.due <= t ? "복습 대기" : `다음 복습 ${s.due.slice(5)}`}</span>}
                   </div>
                 </div>
@@ -237,7 +237,7 @@ function Segment<T extends string>({ value, options, onChange }: { value: T; opt
           role="radio"
           aria-checked={value === k}
           onClick={() => onChange(k)}
-          className={`btn !min-h-[36px] !px-3 !text-sm ${value === k ? "!bg-graphite-900 !text-glacier-50" : ""}`}
+          className={`btn !min-h-[36px] !px-3 !text-sm ${value === k ? "!bg-main !text-white" : ""}`}
         >
           {label}
         </button>

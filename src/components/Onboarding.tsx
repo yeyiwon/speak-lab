@@ -29,7 +29,7 @@ export function Onboarding() {
   return (
     <AnimatePresence>
       <motion.div
-        className="fixed inset-0 z-50 flex items-end justify-center bg-graphite-900/45 p-3 backdrop-blur-[3px] backdrop-blur-[2px] sm:items-center"
+        className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 p-3 sm:items-center"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         role="dialog"
@@ -42,7 +42,6 @@ export function Onboarding() {
           animate={{ y: 0, scale: 1 }}
           transition={{ type: "spring", stiffness: 260, damping: 26 }}
         >
-          <p className="eyebrow">Welcome to SPEAK LAB</p>
           <h1 id="ob-title" className="mt-2 text-[1.7rem] font-bold leading-tight tracking-tight">
             목표
           </h1>
@@ -56,7 +55,7 @@ export function Onboarding() {
                   type="button"
                   aria-pressed={level === l.level}
                   onClick={() => setLevel(l.level)}
-                  className={`btn !min-h-[64px] flex-col !gap-0 !rounded-2xl !px-1 ${level === l.level ? "!bg-graphite-900 !text-glacier-50" : ""}`}
+                  className={`btn !min-h-[64px] flex-col !gap-0 !rounded-2xl !px-1 ${level === l.level ? "!bg-main !text-white" : ""}`}
                 >
                   <span className="text-lg font-bold">Lv{l.level}</span>
                   <span className="num text-[0.65rem] font-semibold opacity-75">{l.range}</span>
@@ -74,7 +73,7 @@ export function Onboarding() {
             </div>
             <label className="block">
               <span className="text-sm font-semibold">
-                하루 공부 시간 <span className="num text-glacier-600">{minutes}분</span>
+                하루 공부 시간 <span className="num text-main">{minutes}분</span>
               </span>
               <input
                 type="range"
@@ -83,7 +82,7 @@ export function Onboarding() {
                 step={5}
                 value={minutes}
                 onChange={(e) => setMinutes(Number(e.target.value))}
-                className="mt-4 w-full accent-[#1c1d1f]"
+                className="mt-4 w-full accent-main"
               />
             </label>
           </div>
@@ -99,7 +98,7 @@ export function Onboarding() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => setFocus(on ? focus.filter((x) => x !== p) : [...focus, p])}
-                    className={`btn !min-h-[40px] !text-sm ${on ? "!bg-graphite-900 !text-glacier-50" : ""}`}
+                    className={`btn !min-h-[40px] !text-sm ${on ? "!bg-main !text-white" : ""}`}
                   >
                     Part {p} · {PART_SPECS[p].nameKo}
                   </button>

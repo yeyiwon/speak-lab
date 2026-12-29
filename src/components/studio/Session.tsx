@@ -218,7 +218,7 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
         <button type="button" className="btn btn-ghost !min-h-[40px] !px-3" onClick={exitSession}>
           <Icon name="back" size={18} /> 나가기
         </button>
-        <div className="flex items-center gap-2 text-sm font-bold text-graphite-300">
+        <div className="flex items-center gap-2 text-sm font-bold text-ink-muted">
           <span className="chip">Part {set.part}</span>
           <span className="num">
             Q{q.qNo} · {qi + 1}/{set.questions.length}
@@ -230,22 +230,22 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
       <div className="mx-auto grid w-full max-w-6xl flex-1 gap-6 px-4 pb-10 pt-6 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
         {/* Left: material */}
         <section className="flex flex-col gap-5" aria-label="문제">
-          <p className="eyebrow !text-graphite-300">
+          <p className="eyebrow !text-ink-muted">
             {spec.nameEn} · {spec.nameKo}
           </p>
 
           {set.context.kind === "scenario" && phase !== "intro" && (
-            <p className="clay-sunk p-5 text-[1.02rem] leading-relaxed text-glacier-200">{set.context.text}</p>
+            <p className="clay-sunk p-5 text-[1.02rem] leading-relaxed text-ink">{set.context.text}</p>
           )}
 
           {showContext && set.context.kind === "schedule" && (
             <div className="clay overflow-hidden p-5 sm:p-6">
-              <p className="text-lg font-bold text-glacier-100">{set.context.title}</p>
-              <p className="mt-1 text-sm text-graphite-300">{set.context.subtitle}</p>
+              <p className="text-lg font-bold text-ink">{set.context.title}</p>
+              <p className="mt-1 text-sm text-ink-muted">{set.context.subtitle}</p>
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full min-w-[480px] text-left text-sm">
                   <thead>
-                    <tr className="text-graphite-300">
+                    <tr className="text-ink-muted">
                       {set.context.columns.map((c) => (
                         <th key={c} className="pb-2 pr-3 font-bold">{c}</th>
                       ))}
@@ -253,27 +253,27 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
                   </thead>
                   <tbody>
                     {set.context.rows.map((r, i) => (
-                      <tr key={i} className="border-t border-white/5">
+                      <tr key={i} className="border-t border-line">
                         {r.map((c, j) => (
-                          <td key={j} className={`py-2 pr-3 ${c.includes("CANCELED") ? "text-rec" : "text-glacier-100"}`}>{c}</td>
+                          <td key={j} className={`py-2 pr-3 ${c.includes("CANCELED") ? "text-rec" : "text-ink"}`}>{c}</td>
                         ))}
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              {set.context.footnote && <p className="mt-3 text-sm text-graphite-300">{set.context.footnote}</p>}
+              {set.context.footnote && <p className="mt-3 text-sm text-ink-muted">{set.context.footnote}</p>}
             </div>
           )}
 
           {phase === "intro" ? (
             <div className="clay p-6 sm:p-8">
-              <p className="text-2xl font-bold text-glacier-100">{set.title}</p>
-              <p className="mt-3 text-graphite-300">
+              <p className="text-2xl font-bold text-ink">{set.title}</p>
+              <p className="mt-3 text-ink-muted">
                 {spec.questions} · {spec.summary}
                 {opts.mode === "free" && ` (자유 연습: 준비 ${prepSec}초 · 답변 ${respSec}초)`}
               </p>
-              <ul className="mt-5 space-y-2 text-sm leading-relaxed text-glacier-200">
+              <ul className="mt-5 space-y-2 text-sm leading-relaxed text-ink">
                 <li>· 준비 시간이 끝나면 신호음과 함께 답변 시간이 시작돼요.</li>
                 <li>· {settings.autoRecord ? "답변 시간에 자동으로 녹음됩니다." : "답변 시간에 녹음 버튼을 눌러 녹음하세요."}</li>
                 {(set.part === 3 || set.part === 4) && <li>· 질문은 브라우저 음성으로 읽어드려요{q.repeat ? " (Q10은 두 번)" : ""}. 설정에서 끌 수 있어요.</li>}
@@ -293,7 +293,7 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
               </div>
             </div>
           ) : phase === "read" ? (
-            <p className="text-sm text-graphite-300">자료를 읽고 내용을 파악하세요. 곧 질문이 시작됩니다.</p>
+            <p className="text-sm text-ink-muted">자료를 읽고 내용을 파악하세요. 곧 질문이 시작됩니다.</p>
           ) : (
             showQuestionText && (
               <motion.div key={q.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
@@ -303,11 +303,11 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
                   </div>
                 )}
                 <p
-                  className={`text-glacier-100 ${
-                    set.part === 1 ? "clay p-6 text-[1.28rem] leading-[1.75] sm:p-8 sm:text-[1.42rem]" : q.scene ? "mt-4 text-sm text-graphite-300" : "clay p-6 text-[1.35rem] font-bold leading-snug sm:p-8"
+                  className={`text-ink ${
+                    set.part === 1 ? "clay p-6 text-[1.28rem] leading-[1.75] sm:p-8 sm:text-[1.42rem]" : q.scene ? "mt-4 text-sm text-ink-muted" : "clay p-6 text-[1.35rem] font-bold leading-snug sm:p-8"
                   }`}
                 >
-                  {set.part === 4 && <span className="mb-2 block text-sm font-semibold text-graphite-300">{set.context.kind === "schedule" && qi === 0 ? set.context.intro : ""}</span>}
+                  {set.part === 4 && <span className="mb-2 block text-sm font-semibold text-ink-muted">{set.context.kind === "schedule" && qi === 0 ? set.context.intro : ""}</span>}
                   {q.prompt}
                 </p>
               </motion.div>
@@ -319,7 +319,7 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
         <section className="flex flex-col gap-5" aria-label="타이머와 녹음">
           {(phase === "read" || phase === "prep" || phase === "answer" || phase === "question") && (
             <div className="clay relative overflow-hidden p-6 sm:p-8">
-              <p className="eyebrow !text-graphite-300" aria-live="polite">
+              <p className="eyebrow !text-ink-muted" aria-live="polite">
                 {phase === "read" ? "Reading time" : phase === "question" ? "Listen" : phase === "prep" ? "Preparation time" : "Response time"}
                 {paused && " · 일시정지"}
               </p>
@@ -329,7 +329,7 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
                   style={{
                     fontSize: "clamp(5.5rem, 16vw, 9rem)",
                     fontVariationSettings: `"wght" ${phase === "question" ? 500 : weight}`,
-                    color: urgent ? "var(--rec)" : phase === "prep" || phase === "read" ? "var(--glacier-300)" : "var(--glacier-100)",
+                    color: urgent ? "var(--rec)" : phase === "prep" || phase === "read" ? "var(--main)" : "var(--ink)",
                   }}
                   animate={urgent ? { scale: [1, 1.04, 1] } : { scale: 1 }}
                   transition={urgent ? { duration: 1, repeat: Infinity } : {}}
@@ -337,13 +337,13 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
                 >
                   {phase === "question" ? "—" : secLeft}
                 </motion.span>
-                {phase !== "question" && <span className="pb-3 text-sm font-bold text-graphite-300">/ {timerSec}s</span>}
+                {phase !== "question" && <span className="pb-3 text-sm font-bold text-ink-muted">/ {timerSec}s</span>}
               </div>
               <div className="track mt-6 !h-3.5" aria-hidden>
                 <span
                   style={{
                     width: `${phase === "question" ? 100 : ratio * 100}%`,
-                    background: urgent ? "var(--rec)" : "var(--glacier-200)",
+                    background: urgent ? "var(--rec)" : "var(--main)",
                     transition: "background 300ms",
                   }}
                 />
@@ -351,7 +351,7 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
 
               {phase === "answer" && (
                 <div className="mt-6">
-                  <div className="flex items-center gap-2 text-xs font-bold text-graphite-300">
+                  <div className="flex items-center gap-2 text-xs font-bold text-ink-muted">
                     {rec.state === "recording" ? (
                       <>
                         <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-rec" /> REC · 실시간 입력
@@ -367,7 +367,7 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
                       analyser={rec.analyser}
                       active={rec.state === "recording"}
                       height={96}
-                      color={urgent ? "#e0664f" : "#cfe3f5"}
+                      color={urgent ? "#c73a4b" : "#2d62e0"}
                       onFrame={(rms, dt) => {
                         if (rms > VOICE_RMS) spoken.current += dt;
                       }}
@@ -418,24 +418,24 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
                 className="clay p-6 sm:p-7"
               >
                 {!attempt ? (
-                  <p className="text-graphite-300" role="status">저장 중…</p>
+                  <p className="text-ink-muted" role="status">저장 중…</p>
                 ) : (
                   <>
                     <div className="flex flex-wrap items-center gap-2">
                       <motion.span
-                        className="grid h-9 w-9 place-items-center rounded-full bg-glacier-200 text-graphite-900"
+                        className="grid h-9 w-9 place-items-center rounded-full bg-tint text-main"
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
                         transition={{ type: "spring", stiffness: 500, damping: 16 }}
                       >
                         <Icon name="check" size={18} />
                       </motion.span>
-                      <p className="font-bold text-glacier-100">기록 저장됨</p>
+                      <p className="font-bold text-ink">기록 저장됨</p>
                       <span className="chip">{attempt.completed ? "시간 끝까지 답변" : "시간 전에 종료"}</span>
                       <span className="chip num">발화 감지 {(attempt.spokenMs / 1000).toFixed(1)}초</span>
                     </div>
                     {saveError && (
-                      <p role="alert" className="clay-sunk mt-3 p-3 text-sm text-glacier-200">
+                      <p role="alert" className="clay-sunk mt-3 p-3 text-sm text-ink">
                         {saveError}
                       </p>
                     )}
@@ -444,13 +444,13 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
                       {lastBlob && lastBlob.size > 0 ? (
                         <AudioPlayer blob={lastBlob} />
                       ) : (
-                        <p className="text-sm text-graphite-300">이번 답변은 녹음되지 않았어요.</p>
+                        <p className="text-sm text-ink-muted">이번 답변은 녹음되지 않았어요.</p>
                       )}
                     </div>
 
                     <fieldset className="mt-6">
-                      <legend className="text-sm font-semibold text-glacier-100">
-                        자기 평가 <span className="font-semibold text-graphite-300">— 점수가 아니라 내가 느낀 정도</span>
+                      <legend className="text-sm font-semibold text-ink">
+                        자기 평가 <span className="font-semibold text-ink-muted">— 점수가 아니라 내가 느낀 정도</span>
                       </legend>
                       <div className="mt-3 grid grid-cols-5 gap-2">
                         {SELF.map((label, i) => (
@@ -459,7 +459,7 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
                             type="button"
                             aria-pressed={attempt.selfRating === i + 1}
                             onClick={() => patchAttempt({ selfRating: i + 1 })}
-                            className={`btn !min-h-[58px] flex-col !gap-0 !rounded-2xl !px-1 !text-[0.68rem] ${attempt.selfRating === i + 1 ? "!bg-glacier-200 !text-graphite-900" : ""}`}
+                            className={`btn !min-h-[72px] flex-col !gap-0 !rounded-2xl !px-1 !text-[0.68rem] ${attempt.selfRating === i + 1 ? "!bg-main !text-white" : ""}`}
                           >
                             <span className="text-lg font-bold">{i + 1}</span>
                             <span className="leading-tight">{label}</span>
@@ -469,7 +469,7 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
                     </fieldset>
 
                     <label className="mt-5 block">
-                      <span className="text-sm font-semibold text-glacier-100">내 답변 메모</span>
+                      <span className="text-sm font-semibold text-ink">내 답변 메모</span>
                       <textarea
                         className="field mt-2 min-h-[84px] resize-y"
                         placeholder="막힌 표현, 다음에 쓸 문장…"
@@ -492,10 +492,10 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
                         <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
                           <div className="clay-sunk mt-4 p-5">
                             {q.sample && (
-                              <p className="leading-relaxed text-glacier-100">
+                              <p className="leading-relaxed text-ink">
                                 {highlight(q.sample, ANSWER_NOTES[q.id]?.key ?? []).map((c, i) =>
                                   c.hi ? (
-                                    <mark key={i} className="rounded bg-lime/20 px-0.5 font-semibold text-lime">
+                                    <mark key={i}>
                                       {c.t}
                                     </mark>
                                   ) : (
@@ -504,27 +504,27 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
                                 )}
                               </p>
                             )}
-                            {ANSWER_NOTES[q.id]?.ko && <p className="mt-3 border-l-2 border-white/15 pl-3 text-sm leading-relaxed text-graphite-300">{ANSWER_NOTES[q.id].ko}</p>}
+                            {ANSWER_NOTES[q.id]?.ko && <p className="mt-3 border-l-2 border-line pl-3 text-sm leading-relaxed text-ink-muted">{ANSWER_NOTES[q.id].ko}</p>}
                             {q.sample && (
                               <div className="mt-3 flex flex-wrap items-center gap-3">
                                 <button type="button" className="btn !min-h-[38px] !text-sm" onClick={() => speak(q.sample)}>
                                   <Icon name="speaker" size={16} /> 원어민 예시 답변 듣기
                                 </button>
                                 {!!ANSWER_NOTES[q.id]?.key.length && (
-                                  <span className="text-xs text-graphite-300">
-                                    <mark className="rounded bg-lime/20 px-1 font-semibold text-lime">강조</mark> 다른 문제에도 쓸 수 있는 표현
+                                  <span className="text-xs text-ink-muted">
+                                    <mark>강조</mark> 다른 문제에도 쓸 수 있는 표현
                                   </span>
                                 )}
                               </div>
                             )}
-                            <p className="mt-3 text-sm text-glacier-300">💡 {q.tip}</p>
-                            <p className="mt-3 text-[0.7rem] text-graphite-300">SPEAK LAB이 작성한 예시입니다. 공식 모범 답안이 아닙니다.</p>
+                            <p className="mt-3 text-sm text-ink-muted">도움말: {q.tip}</p>
+                            <p className="mt-3 text-[0.7rem] text-ink-muted">SPEAK LAB이 작성한 예시입니다. 공식 모범 답안이 아닙니다.</p>
                           </div>
                         </motion.div>
                       )}
                     </AnimatePresence>
 
-                    <div className="mt-7 flex flex-wrap gap-3 border-t border-white/5 pt-5">
+                    <div className="mt-7 flex flex-wrap gap-3 border-t border-line pt-5">
                       <button type="button" className="btn" onClick={retry}>
                         <Icon name="retry" size={16} /> 다시 도전
                       </button>
@@ -540,15 +540,15 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
             {phase === "finished" && (
               <motion.div key="finished" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="clay p-7 text-center">
                 <motion.div
-                  className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-glacier-200 text-graphite-900"
+                  className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-tint text-main"
                   initial={{ scale: 0, rotate: -30 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ type: "spring", stiffness: 400, damping: 14 }}
                 >
                   <Icon name="check" size={30} />
                 </motion.div>
-                <p className="mt-4 text-2xl font-bold text-glacier-100">세트 완료</p>
-                <p className="mt-2 text-sm text-graphite-300">답변 {savedIds.length}개가 기록에 저장되었어요. 오늘의 계획에 바로 반영됩니다.</p>
+                <p className="mt-4 text-2xl font-bold text-ink">세트 완료</p>
+                <p className="mt-2 text-sm text-ink-muted">답변 {savedIds.length}개가 기록에 저장되었어요. 오늘의 계획에 바로 반영됩니다.</p>
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
                   <button type="button" className="btn" onClick={() => { setQi(0); setSavedIds([]); setPhase("intro"); }}>
                     처음부터 다시
@@ -568,7 +568,7 @@ export function Session({ set, opts, onExit }: { set: QuestionSet; opts: Session
 
 function MicNotice({ message }: { message: string }) {
   return (
-    <p role="alert" className="clay-sunk mt-4 p-4 text-sm leading-relaxed text-glacier-200">
+    <p role="alert" className="clay-sunk mt-4 p-4 text-sm leading-relaxed text-ink">
       <strong className="text-rec">마이크 사용 불가 · </strong>
       {message} 녹음 없이 타이머 훈련은 계속할 수 있어요.
     </p>
